@@ -1,0 +1,30 @@
+# blockcat
+
+> A catalog of about 22,600 software building blocks (npm, PyPI, crates.io, Packagist, RubyGems, Go libraries and MCP servers) that passed documented, used and maintained checks on 2026-12-09. Each block has a purl id, capabilities from an 80-entry taxonomy, a block.yaml-style manifest and an evidence rank (10th percentile of a Beta posterior from adoption, maintenance and hygiene signals). Use it to pick a well-used, maintained dependency for a task instead of writing it yourself.
+
+Fastest path: run `blocks search "<what you need>" --lang <language> --json` (or the MCP tool `search_blocks`), pick a result, then `blocks show <id>` (MCP `get_block`) for its manifest. Results include an install command, last release date, usage figure, license and warnings. Treat the rank as evidence of use, not proof of fitness: read the block's docs before depending on it.
+
+## Interfaces
+
+- [Agent skill](skills/blockcat/SKILL.md): when and how to search the catalog, read manifests and pick a block; [manifest field guide](skills/blockcat/references/manifest.md)
+- [README](README.md): install, MCP setup, CLI usage, ranking method, known gaps
+- [MCP server](blockcat/mcp_server.py): tools search_blocks, get_block, find_alternatives, list_capabilities (stdio, `blocks mcp`)
+- [CLI](blockcat/cli.py): `blocks search | show | alt | caps | index | mcp`
+
+## Data
+
+- [Capability taxonomy](data/taxonomy.json): ids, labels, descriptions, block counts
+- [Per-capability lists](data/capabilities/): Markdown, top 25 blocks per language, e.g. data/capabilities/net.http-client.md
+- [Catalog](data/catalog.jsonl.gz): one JSON manifest per line, sorted by evidence rank
+- [Data license](DATA_LICENSE.md): sources, terms, what is left out
+
+## Capability ids
+
+net.http-client, net.retry-resilience, net.rate-limit, net.websocket-realtime, net.url-dns-network, web.server-framework, web.frontend-framework, web.ui-components, web.css-styling, web.state-management, api.graphql, api.rpc, api.openapi, data.validation-schema, data.serialization, data.database-driver, data.orm-query, data.cache, data.dataframe-analytics, data.search-index, data.vector-embeddings, data.queue-messaging, data.background-jobs, data.storage-files, data.compression-archives, text.markdown-docs, text.templating, text.parsing, text.strings-unicode, text.i18n, text.nlp, time.date-time, sec.auth, sec.crypto, sec.security-scanning, config.env-settings, cli.args, cli.terminal-ui, obs.logging, obs.telemetry, test.framework, test.mocking-fixtures, test.browser-automation, dev.lint-format, dev.build-bundle, dev.types, dev.packaging-release, dev.git-vcs, dev.metaprogramming, util.async-concurrency, util.fs-paths, util.process-shell, util.ids, util.functional-collections, util.errors, util.dependency-injection, math.numeric-science, viz.charts, media.image, media.audio-video, doc.office-pdf, doc.html-scraping, geo.geospatial, comm.email, comm.messaging-notify, pay.payments, ml.machine-learning, ai.llm-client, ai.agents-rag, ai.mcp, cloud.aws, cloud.gcp, cloud.azure, cloud.other-saas, infra.containers-k8s, infra.iac-deploy, sys.native-ffi, mobile.cross-platform, svc.database-server, svc.web-proxy, svc.base-runtime, other
+
+## Optional
+
+- [Manifesto](MANIFESTO.md): why building blocks with evidence matter, for people
+- [Ranking eval](eval/results.md): 30 agent tasks, hit@3 26/30 on the public data
+- [Build script](build/build_catalog.py): CSV inventory to catalog
+- [Harvest scripts](harvest/): how the inventory was fetched from each registry

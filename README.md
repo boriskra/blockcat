@@ -1,0 +1,173 @@
+# blockcat
+
+A searchable catalog of about 22,600 software building blocks (libraries and MCP servers), ranked by public evidence that they are used and maintained. It is built for AI coding agents: an agent describes what it needs in plain words and gets back a short list of well-used, maintained blocks with install commands and a manifest for each.
+
+```
+$ blocks search "http client with retries" --lang python --limit 3
+# http client with retries  [language=python; capabilities=net.http-client, net.retry-resilience]
+1. httpx-retries (python, 0.6.0)  rank 0.70  id pkg:pypi/httpx-retries
+   A retry layer for HTTPX.
+   install: pip install httpx-retries  |  30-day downloads (PyPI): 3,193,727  |  last release 2026-07-06  |  MIT
+2. httpx (python, 0.29.0)  rank 0.95  id pkg:pypi/httpx
+...
+```
+
+Why this exists, and where it is meant to go: [MANIFESTO.md](MANIFESTO.md).
+
+## What a building block is
+
+A building block is a component (a library, code snippet, containerized service, API and so on) that is cleanly defined and documented and also has evidence of being used successfully and being maintained. The point is to let agents build systems from blocks larger than a line of code.
+
+Every block in this catalog passed three tests when the data was collected (2026-12-09): it is documented, it is used (above a per-registry usage threshold), and it is maintained (released recently enough). Each block has:
+
+- an id (a [package URL](https://github.com/package-url/purl-spec), for example `pkg:pypi/httpx`, or `mcp:<name>` for MCP registry entries)
+- one to three capabilities from an 80-entry taxonomy (`net.http-client`, `data.validation-schema`, `ai.mcp`, ...)
+- a manifest in the shape of the building block spec's `block.yaml`, with fields we could not check marked `unverified`
+- an evidence score: a Beta posterior over "this block works when an agent uses it", seeded from public signals (adoption, maintenance, hygiene) and ranked by its 10th percentile, so thin evidence ranks lower
+- warnings and gates (deprecated, unclear license, possible fork, internal package)
+
+## Coverage
+
+| registry | blocks |
+|---|---|
+| npm | 11,774 |
+| PyPI | 5,923 |
+| crates.io | 1,893 |
+| Packagist (PHP) | 1,434 |
+| RubyGems | 905 |
+| MCP registry | 236 |
+| Go | 122 |
+
+300 more rows are kept but hidden from search (platform-specific binaries, internal packages, deprecated). Java, .NET and Docker Hub are not in the public data (see [DATA_LICENSE.md](DATA_LICENSE.md)). Go coverage is thin.
+
+## Install
+
+Needs Python 3.10+ with SQLite FTS5 (standard in CPython builds). No other dependencies.
+
+```
+git clone https://github.com/boriskra/blockcat && cd blockcat
+pip install -e .          # gives you the `blocks` command
+# or skip installing and run: python -m blockcat ...
+```
+
+The first command builds a local SQLite index (`data/blocks.db`, about 90 MB) from `data/catalog.jsonl.gz`. That takes a few seconds and happens once.
+
+## Use it from an agent
+
+### Agent skill
+
+[skills/blockcat/](skills/blockcat/SKILL.md) is an [Agent Skill](https://agentskills.io): it tells an agent when to look for a building block instead of writing code, how to query the catalog, how to read manifests and ranks, and how to pick. It works with the MCP server below or, without it, through the command line.
+
+**Claude Code, as a plugin** (skill and MCP server together; needs `python3` on PATH):
+
+```
+/plugin marketplace add boriskra/blockcat
+/plugin install blockcat@blockcat
+```
+
+**Claude Code, skill only** (after the install steps above):
+
+```
+mkdir -p ~/.claude/skills
+ln -s "$PWD/skills/blockcat" ~/.claude/skills/blockcat     # or: cp -r skills/blockcat ~/.claude/skills/
+```
+
+Use `.claude/skills/` inside a project instead of `~/.claude/skills/` to enable it for one project only.
+
+**Other harnesses:** copy or link `skills/blockcat` into the folder your harness loads Agent Skills from. The skill runs the catalog through `scripts/blocks.py`, which uses the `blocks` command if it is installed, then `$BLOCKCAT_HOME` (a path to this checkout), then the checkout the skill sits in. If your harness has no skill support, paste the body of `SKILL.md` into its instructions and connect the MCP server.
+
+
+### MCP server
+
+`blocks mcp` runs a stdio MCP server with four read-only tools:
+
+| tool | what it does |
+|---|---|
+| `search_blocks` | rank blocks for a need described in plain words; optional `language`, `capability`, `kind`, `limit`, `permissive_only` |
+| `get_block` | full manifest for one block, as JSON or YAML |
+| `find_alternatives` | other blocks with the same main capability |
+| `list_capabilities` | the taxonomy with block counts |
+
+Claude Code:
+
+```
+claude mcp add blockcat -- blocks mcp
+```
+
+Any MCP client (JSON config):
+
+```json
+{"mcpServers": {"blockcat": {"command": "blocks", "args": ["mcp"]}}}
+```
+
+If you did not `pip install`, use `"command": "python3", "args": ["-m", "blockcat", "mcp"]` with the repo as the working directory.
+
+### Command line
+
+```
+blocks search "validate request bodies against a schema" --lang typescript
+blocks search "postgres driver" --lang go --json        # machine-readable
+blocks show pkg:npm/zod                                  # manifest as YAML (--json for JSON)
+blocks alt pkg:pypi/requests                             # alternatives
+blocks caps                                              # taxonomy
+```
+
+Languages: python, javascript (includes TypeScript), rust, go, php, ruby, mcp. The language and capabilities are inferred from the query when you don't pass them; the `understood` field in JSON output shows what was inferred.
+
+### Raw files, no tools
+
+- `llms.txt`: a short map of this repo for an agent that reads files.
+- `data/capabilities/<capability>.md`: the top 25 blocks per language for each capability, readable as plain Markdown.
+- `data/taxonomy.json`: capability ids, labels, descriptions and counts.
+- `data/catalog.jsonl.gz`: one manifest per line, sorted by evidence rank.
+
+## How ranking works
+
+Search combines full-text relevance (SQLite FTS5, BM25 over name, keywords and summary), capability match, how many query terms a block covers, and the block's evidence rank. It then prefers a project's main package over its sub-packages, shows one block per project, and pushes down types-only packages, plugins for a host the query didn't name, possible forks and deprecated blocks.
+
+The evidence rank is the 10th percentile of a Beta(α, β) with α0 = 10·P and β0 = 10·(1 − P), where P = 0.55·adoption + 0.30·maintenance + 0.15·hygiene:
+
+- adoption: the block's download or dependent-count percentile within its registry
+- maintenance: 1.0 for a release within 60 days, falling to 0.3 at a year, with a bonus for 3+ releases a year
+- hygiene: share of repository link, docs link, license, a real description and a substantial README
+
+Agents' own usage records (success or failure of a block in a real task) would update α and β. The fields are in each manifest (`evidence.usage_records`), all zero for now.
+
+## How well it works
+
+`eval/tasks.json` has 30 realistic agent requests, each with the blocks a reviewer would accept written down before looking at results. 20 were used while tuning the ranker and 10 were held out until tuning was finished. On the public data, the first acceptable block is in the top 3 for 26 of 30 tasks (9 of 10 held-out). Two of the misses ask for container images, which the public data leaves out; with Docker Hub data included it is 28 of 30 (10 of 10 held-out). Full results: [eval/results.md](eval/results.md). Run `python eval/run_eval.py` to reproduce.
+
+## Known gaps
+
+- The inventory misses some popular packages (for example date-fns, zap, gorm, Playwright's MCP server, many OpenTelemetry instrumentation packages) because of how the survey sampled each registry.
+- Capabilities come from keyword rules, not a model. A spot check found the main capability plausible for about 90% of blocks; about 10% are filed as `other`.
+- Adoption is measured within the filtered set, which favors packages that are pulled in as dependencies over ones people choose directly.
+- No GitHub stars, commit activity, issue response or OpenSSF Scorecard data (those sources were unreachable when the data was collected).
+- Manifest fields like `interface`, `effects`, `errors` and `digest` are empty and marked `unverified`. These manifests are curated by this project, not signed by the publishers.
+- The data is a snapshot from 2026-12-09.
+
+## Rebuild the data
+
+```
+python build/build_catalog.py building_blocks_public.csv --out data --public
+```
+
+`building_blocks_public.csv` is the filtered inventory, attached to the GitHub release rather than kept in git. It has the same personal-data scrubbing as the catalog (below), so a rebuild from it matches the published catalog except for a few dozen blocks whose capabilities were picked using the longer original descriptions. The scripts that fetched the inventory from each registry are in [harvest/](harvest/), and `build/export_public_csv.py` makes the public CSV from a fresh harvest.
+
+## Personal data
+
+The catalog is built from what package authors published on public registries. Before publishing, the build removes personal data from it (`build/privacy.py`):
+
+- Registry author, maintainer and owner fields were never collected.
+- E-mail addresses in descriptions, keywords and license fields are replaced with `[email removed]`. Protocol identifiers such as `git@github.com` stay.
+- User names embedded in URLs (`https://someone@github.com/...`) are removed.
+- Descriptions are cut to their first paragraph (at most 300 characters). Some registries return whole READMEs, with quotes, credits and contact lines.
+- The raw license field is kept only when it is a short license name. Pasted license texts, which carry copyright lines with people's names, are dropped; the normalized SPDX id stays.
+- Keywords that are just the repository owner's account name are dropped.
+- A manual review of the remaining text replaced credits that name a person (for example "blur by [person]") with `[person]`. The review list itself names people, so it is not in this repository.
+
+What stays: package names, npm scopes, Go module paths, MCP server ids and repository URLs. These are the public identifiers of the packages, and some of them contain a GitHub account name (`github.com/<account>/<repo>`, `io.github.<account>/...`). Removing them would make the blocks impossible to find or install. If you find personal data that should not be here, open an issue and it will be removed.
+
+## License
+
+Code: MIT ([LICENSE](LICENSE)). Data: see [DATA_LICENSE.md](DATA_LICENSE.md). Package names, descriptions and keywords belong to their authors and are included as factual metadata from public registry APIs.

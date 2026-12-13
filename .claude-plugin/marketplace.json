@@ -1,0 +1,12 @@
+{
+  "name": "blockcat",
+  "description": "The blockcat plugin: a building block catalog for coding agents.",
+  "owner": {"name": "blockcat authors"},
+  "plugins": [
+    {
+      "name": "blockcat",
+      "source": "./",
+      "description": "Skill and MCP server for finding well-used, maintained libraries and MCP servers."
+    }
+  ]
+}

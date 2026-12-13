@@ -1,0 +1,366 @@
+{
+ "note": "Realistic agent requests. 'good' lists blocks a competent engineer would accept as a top pick, written before the ranker was tuned. Scoring: hit@1 and hit@3 = a 'good' block at rank 1 / in the top 3; MRR over the top 10. Tasks marked set=holdout were added after tuning on the first 20 and were not used to tune.",
+ "tasks": [
+  {
+   "q": "need an HTTP client with retries in Python",
+   "good": [
+    "pkg:pypi/httpx",
+    "pkg:pypi/requests",
+    "pkg:pypi/urllib3",
+    "pkg:pypi/aiohttp",
+    "pkg:pypi/tenacity",
+    "pkg:pypi/backoff",
+    "pkg:pypi/stamina",
+    "pkg:pypi/httpx-retries"
+   ],
+   "set": "tuning"
+  },
+  {
+   "q": "validate JSON request bodies against a schema in TypeScript",
+   "good": [
+    "pkg:npm/zod",
+    "pkg:npm/ajv",
+    "pkg:npm/yup",
+    "pkg:npm/valibot",
+    "pkg:npm/joi",
+    "pkg:npm/%40sinclair/typebox",
+    "pkg:npm/superstruct",
+    "pkg:npm/io-ts",
+    "pkg:npm/arktype",
+    "pkg:npm/%40hapi/joi"
+   ],
+   "set": "tuning"
+  },
+  {
+   "q": "parse command line arguments in Rust",
+   "good": [
+    "pkg:cargo/clap",
+    "pkg:cargo/argh",
+    "pkg:cargo/pico-args",
+    "pkg:cargo/lexopt",
+    "pkg:cargo/bpaf",
+    "pkg:cargo/gumdrop"
+   ],
+   "set": "tuning"
+  },
+  {
+   "q": "structured logging library for a Go service",
+   "good": [
+    "pkg:golang/go.uber.org/zap",
+    "pkg:golang/github.com/rs/zerolog",
+    "pkg:golang/github.com/sirupsen/logrus",
+    "pkg:golang/github.com/charmbracelet/log",
+    "pkg:golang/github.com/apex/log"
+   ],
+   "set": "tuning"
+  },
+  {
+   "q": "PostgreSQL driver for Node.js",
+   "good": [
+    "pkg:npm/pg",
+    "pkg:npm/postgres",
+    "pkg:npm/pg-promise",
+    "pkg:npm/slonik",
+    "pkg:npm/%40neondatabase/serverless"
+   ],
+   "set": "tuning"
+  },
+  {
+   "q": "rate limiting middleware for Express",
+   "good": [
+    "pkg:npm/express-rate-limit",
+    "pkg:npm/rate-limiter-flexible",
+    "pkg:npm/express-slow-down",
+    "pkg:npm/%40upstash/ratelimit",
+    "pkg:npm/express-brute"
+   ],
+   "set": "tuning"
+  },
+  {
+   "q": "generate PDF documents in Python",
+   "good": [
+    "pkg:pypi/reportlab",
+    "pkg:pypi/fpdf2",
+    "pkg:pypi/weasyprint",
+    "pkg:pypi/borb",
+    "pkg:pypi/xhtml2pdf",
+    "pkg:pypi/pymupdf",
+    "pkg:pypi/pdfkit",
+    "pkg:pypi/fpdf"
+   ],
+   "set": "tuning"
+  },
+  {
+   "q": "resize and convert images in Node",
+   "good": [
+    "pkg:npm/sharp",
+    "pkg:npm/jimp",
+    "pkg:npm/gm",
+    "pkg:npm/%40squoosh/lib"
+   ],
+   "set": "tuning"
+  },
+  {
+   "q": "send email over SMTP from Ruby",
+   "good": [
+    "pkg:gem/mail",
+    "pkg:gem/net-smtp",
+    "pkg:gem/pony",
+    "pkg:gem/actionmailer"
+   ],
+   "set": "tuning"
+  },
+  {
+   "q": "background job processing for Rails",
+   "good": [
+    "pkg:gem/sidekiq",
+    "pkg:gem/resque",
+    "pkg:gem/good_job",
+    "pkg:gem/solid_queue",
+    "pkg:gem/delayed_job",
+    "pkg:gem/activejob",
+    "pkg:gem/que"
+   ],
+   "set": "tuning"
+  },
+  {
+   "q": "Redis server container image",
+   "good": [
+    "pkg:docker/library/redis",
+    "pkg:docker/bitnami/redis",
+    "pkg:docker/redis/redis-stack",
+    "pkg:docker/redis/redis-stack-server",
+    "pkg:docker/library/valkey",
+    "pkg:docker/valkey/valkey"
+   ],
+   "set": "tuning"
+  },
+  {
+   "q": "MCP server for browser automation",
+   "good": [
+    "pkg:npm/%40playwright/mcp",
+    "mcp:io.github.microsoft/playwright-mcp",
+    "pkg:npm/chrome-devtools-mcp",
+    "mcp:io.github.ChromeDevTools/chrome-devtools-mcp",
+    "pkg:npm/%40modelcontextprotocol/server-puppeteer",
+    "mcp:com.browser-use/browser-use",
+    "pkg:npm/%40browsermcp/mcp"
+   ],
+   "set": "tuning"
+  },
+  {
+   "q": "JWT authentication in PHP",
+   "good": [
+    "pkg:composer/firebase/php-jwt",
+    "pkg:composer/lcobucci/jwt",
+    "pkg:composer/tymon/jwt-auth",
+    "pkg:composer/php-open-source-saver/jwt-auth",
+    "pkg:composer/web-token/jwt-library",
+    "pkg:composer/laravel/passport"
+   ],
+   "set": "tuning"
+  },
+  {
+   "q": "date parsing and time zone handling in JavaScript",
+   "good": [
+    "pkg:npm/date-fns",
+    "pkg:npm/dayjs",
+    "pkg:npm/luxon",
+    "pkg:npm/moment-timezone",
+    "pkg:npm/date-fns-tz",
+    "pkg:npm/%40date-fns/tz",
+    "pkg:npm/moment",
+    "pkg:npm/temporal-polyfill",
+    "pkg:npm/%40js-temporal/polyfill",
+    "pkg:npm/spacetime"
+   ],
+   "set": "tuning"
+  },
+  {
+   "q": "call Anthropic Claude models from Python",
+   "good": [
+    "pkg:pypi/anthropic",
+    "pkg:pypi/litellm",
+    "pkg:pypi/langchain-anthropic",
+    "pkg:pypi/claude-agent-sdk"
+   ],
+   "set": "tuning"
+  },
+  {
+   "q": "add OpenTelemetry tracing to a Python web app",
+   "good": [
+    "pkg:pypi/opentelemetry-api",
+    "pkg:pypi/opentelemetry-sdk",
+    "pkg:pypi/opentelemetry-instrumentation",
+    "pkg:pypi/opentelemetry-distro",
+    "pkg:pypi/opentelemetry-instrumentation-fastapi",
+    "pkg:pypi/opentelemetry-instrumentation-flask",
+    "pkg:pypi/opentelemetry-instrumentation-django",
+    "pkg:pypi/opentelemetry-instrumentation-asgi",
+    "pkg:pypi/opentelemetry-instrumentation-wsgi",
+    "pkg:pypi/opentelemetry-exporter-otlp"
+   ],
+   "set": "tuning"
+  },
+  {
+   "q": "dataframe library for Rust",
+   "good": [
+    "pkg:cargo/polars",
+    "pkg:cargo/datafusion",
+    "pkg:cargo/arrow",
+    "pkg:cargo/polars-core"
+   ],
+   "set": "tuning"
+  },
+  {
+   "q": "unit testing framework for PHP",
+   "good": [
+    "pkg:composer/phpunit/phpunit",
+    "pkg:composer/pestphp/pest",
+    "pkg:composer/codeception/codeception"
+   ],
+   "set": "tuning"
+  },
+  {
+   "q": "YAML parsing in Rust",
+   "good": [
+    "pkg:cargo/serde_yaml",
+    "pkg:cargo/serde_yml",
+    "pkg:cargo/yaml-rust2",
+    "pkg:cargo/saphyr",
+    "pkg:cargo/serde_norway",
+    "pkg:cargo/yaml-rust",
+    "pkg:cargo/serde-saphyr"
+   ],
+   "set": "tuning"
+  },
+  {
+   "q": "fuzzy string matching in Python",
+   "good": [
+    "pkg:pypi/rapidfuzz",
+    "pkg:pypi/thefuzz",
+    "pkg:pypi/jellyfish",
+    "pkg:pypi/levenshtein",
+    "pkg:pypi/python-levenshtein",
+    "pkg:pypi/fuzzywuzzy"
+   ],
+   "set": "tuning"
+  },
+  {
+   "q": "render Markdown to HTML in Python",
+   "good": [
+    "pkg:pypi/markdown",
+    "pkg:pypi/mistune",
+    "pkg:pypi/markdown-it-py",
+    "pkg:pypi/commonmark",
+    "pkg:pypi/markdown2",
+    "pkg:pypi/mistletoe"
+   ],
+   "set": "holdout"
+  },
+  {
+   "q": "WebSocket server in Rust",
+   "good": [
+    "pkg:cargo/tokio-tungstenite",
+    "pkg:cargo/tungstenite",
+    "pkg:cargo/axum",
+    "pkg:cargo/warp",
+    "pkg:cargo/fastwebsockets",
+    "pkg:cargo/actix-ws",
+    "pkg:cargo/async-tungstenite"
+   ],
+   "set": "holdout"
+  },
+  {
+   "q": "ORM for PostgreSQL in Go",
+   "good": [
+    "pkg:golang/gorm.io/gorm",
+    "pkg:golang/github.com/uptrace/bun",
+    "pkg:golang/entgo.io/ent",
+    "pkg:golang/github.com/go-pg/pg",
+    "pkg:golang/github.com/jmoiron/sqlx",
+    "pkg:golang/github.com/stephenafamo/bob",
+    "pkg:golang/xorm.io/xorm"
+   ],
+   "set": "holdout"
+  },
+  {
+   "q": "parse CSV files in Node.js",
+   "good": [
+    "pkg:npm/csv-parse",
+    "pkg:npm/papaparse",
+    "pkg:npm/fast-csv",
+    "pkg:npm/csv-parser",
+    "pkg:npm/neat-csv",
+    "pkg:npm/csv",
+    "pkg:npm/%40fast-csv/parse"
+   ],
+   "set": "holdout"
+  },
+  {
+   "q": "upload files to S3 from PHP",
+   "good": [
+    "pkg:composer/aws/aws-sdk-php",
+    "pkg:composer/league/flysystem-aws-s3-v3",
+    "pkg:composer/async-aws/s3"
+   ],
+   "set": "holdout"
+  },
+  {
+   "q": "in-memory cache with TTL in Python",
+   "good": [
+    "pkg:pypi/cachetools",
+    "pkg:pypi/diskcache",
+    "pkg:pypi/cachebox",
+    "pkg:pypi/aiocache",
+    "pkg:pypi/dogpile-cache",
+    "pkg:pypi/cacheout",
+    "pkg:pypi/expiringdict"
+   ],
+   "set": "holdout"
+  },
+  {
+   "q": "progress bar for terminal apps in Rust",
+   "good": [
+    "pkg:cargo/indicatif",
+    "pkg:cargo/kdam",
+    "pkg:cargo/pbr",
+    "pkg:cargo/linya",
+    "pkg:cargo/progress_bar"
+   ],
+   "set": "holdout"
+  },
+  {
+   "q": "Kafka client for Python",
+   "good": [
+    "pkg:pypi/confluent-kafka",
+    "pkg:pypi/kafka-python",
+    "pkg:pypi/aiokafka",
+    "pkg:pypi/faststream",
+    "pkg:pypi/kafka-python-ng"
+   ],
+   "set": "holdout"
+  },
+  {
+   "q": "PostgreSQL database container image",
+   "good": [
+    "pkg:docker/library/postgres",
+    "pkg:docker/bitnami/postgresql",
+    "pkg:docker/postgis/postgis",
+    "pkg:docker/pgvector/pgvector",
+    "pkg:docker/timescale/timescaledb",
+    "pkg:docker/supabase/postgres"
+   ],
+   "set": "holdout"
+  },
+  {
+   "q": "mock HTTP requests in Ruby tests",
+   "good": [
+    "pkg:gem/webmock",
+    "pkg:gem/vcr",
+    "pkg:gem/fakeweb"
+   ],
+   "set": "holdout"
+  }
+ ]
+}
