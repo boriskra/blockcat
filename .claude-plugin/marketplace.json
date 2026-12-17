@@ -6,7 +6,7 @@
     {
       "name": "blockcat",
       "source": "./",
-      "description": "Skill and MCP server for finding well-used, maintained libraries and MCP servers."
+      "description": "Skills and an MCP server for solving problems with well-used, maintained libraries and MCP servers."
     }
   ]
 }

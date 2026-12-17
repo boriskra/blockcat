@@ -1,0 +1,42 @@
+# Skill collections that skillscout.py sources searches. From a ranking of skill projects by user activity taken 2026-12-15
+# (see research/skill-projects/ in this repository). The focus column is a short paraphrase of each project's own description.
+# Listing is not endorsement: vet every skill before installing it.
+rank	repo	kind	publisher	topics	focus
+1	mattpocock/skills	skills	individual	engineering,planning,testing,refactoring,typescript	Small, composable engineering habits: planning, test-first work, design review, refactoring
+2	obra/superpowers	skills	individual	engineering,workflow,planning,debugging,testing,review	A full development method as skills: brainstorm, plan, test-first build, debug, review
+3	affaan-m/ECC	skills	individual	engineering,workflow,memory,security,research	Large harness setup with skills, memory and security rules for coding agents
+4	anthropics/skills	skills	vendor	documents,pdf,docx,xlsx,pptx,frontend,mcp,testing,skill-authoring	Reference skills from the format's authors: office documents, PDFs, web testing, MCP servers, writing skills
+5	DietrichGebert/ponytail	skills	individual	engineering,simplicity,review	Keeps an agent from over-building: reuse first, write the least code
+6	JuliusBrussee/caveman	skills	individual	output,tokens,brevity	Shorter agent answers to save tokens
+7	nextlevelbuilder/ui-ux-pro-max-skill	skills	individual	design,ui,ux,frontend,mobile	Interface design guidance across web and mobile stacks
+8	coreyhaines31/marketingskills	skills	individual	marketing,seo,copywriting,analytics,growth	Marketing work: conversion, copy, SEO, analytics
+9	addyosmani/agent-skills	skills	individual	engineering,workflow,spec,testing,review,shipping,performance	Engineering lifecycle skills from spec to release, each with checks
+10	pbakaus/impeccable	skills	individual	design,frontend,ui,review	Design vocabulary and critique for front-end work
+11	Leonxlnx/taste-skill	skills	individual	design,frontend,ui,visual	Visual direction for front-end output, with a browser check
+12	ComposioHQ/awesome-claude-skills	index	community	index,catalog	A curated list that points to skills elsewhere; use it to find repositories, then vet those
+14	tt-a1i/archify	skills	individual	diagrams,architecture,documentation	Turns plans and codebases into diagrams
+15	github/awesome-copilot	index	vendor	index,copilot,instructions,prompts	Community instructions, agents and skills for one vendor's coding assistant
+16	anthropics/claude-plugins-official	plugins	vendor	plugins,marketplace,claude-code	A vendor-managed plugin marketplace for Claude Code; plugins are installed by the user
+17	cloudflare/security-audit-skill	skills	vendor	security,audit,review	Multi-phase security audit of a codebase with verified findings
+18	garrytan/gstack	skills	individual	engineering,review,qa,shipping,git	Review, QA and release steps for agent-written code
+19	mvanhorn/last30days-skill	skills	individual	research,social,trends	Researches what people said about a topic recently across social sites
+20	sickn33/agentic-awesome-skills	index	community	index,catalog,many	A very large mixed collection; quality varies, so search it and vet each pick
+21	cathrynlavery/diagram-design	skills	individual	diagrams,design,documentation	Editorial-quality diagrams
+22	K-Dense-AI/scientific-agent-skills	skills	company	science,bioinformatics,chemistry,data-analysis,research	Scientific computing and research workflows
+23	wshobson/agents	plugins	individual	plugins,agents,engineering,devops,cloud,data	Plugins bundling agents, skills and commands across engineering domains
+24	davila7/claude-code-templates	index	community	index,templates,agents,hooks,mcp	Registry and command-line tool for Claude Code components
+25	emilkowalski/skills	skills	individual	design,animation,frontend,ui	Interface polish and animation
+26	Nutlope/hallmark	skills	individual	design,frontend,ui	Steers generated interfaces away from the generic look
+27	AgriciDaniel/claude-seo	skills	individual	seo,marketing,content,web	Technical and content SEO
+28	blader/humanizer	skills	individual	writing,editing	Edits text to remove machine-written tells
+29	vercel-labs/agent-skills	skills	vendor	react,nextjs,frontend,web,deployment,performance	A hosting vendor's skills for React and web work
+30	obsidianmd/obsidian-skills	skills	vendor	notes,markdown,obsidian,knowledge	Working with a notes app's vaults and open file formats
+33	Donchitos/Claude-Code-Game-Studios	skills	individual	games,gamedev,workflow	Game development roles and workflows
+35	Imbad0202/academic-research-skills	skills	individual	academic,research,writing,papers	Academic research and paper writing pipeline
+37	alirezarezvani/claude-skills	skills	individual	many,engineering,product,marketing,management	Broad collection across engineering, product and business roles
+41	google/skills	skills	vendor	google,cloud,android,firebase,gemini	A vendor's skills for its own products and cloud
+44	microsoft/azure-skills	plugins	vendor	azure,cloud,devops,infrastructure	A vendor's plugin with skills for its cloud
+46	OthmanAdi/planning-with-files	skills	individual	planning,workflow,memory	Keeps plans and progress in Markdown files so work survives a context reset
+47	phuryn/pm-skills	skills	individual	product,management,strategy,discovery	Product management work from discovery to launch
+48	remotion-dev/skills	skills	vendor	video,animation,react	A video framework's own skills
+49	openai/skills	skills	vendor	codex,engineering,documents	A vendor's skill catalog for its coding agent

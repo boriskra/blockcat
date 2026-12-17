@@ -6,7 +6,10 @@ Fastest path: run `blocks search "<what you need>" --lang <language> --json` (or
 
 ## Interfaces
 
-- [Agent skill](skills/blockcat/SKILL.md): when and how to search the catalog, read manifests and pick a block; [manifest field guide](skills/blockcat/references/manifest.md)
+- [Agent skill: blockcat](skills/blockcat/SKILL.md): when and how to search the catalog, read manifests and pick a block; [manifest field guide](skills/blockcat/references/manifest.md)
+- [Agent skill: solve-with-blocks](skills/solve-with-blocks/SKILL.md): take a problem from description to a tested solution assembled from blocks
+- [Agent skill: block-audit](skills/block-audit/SKILL.md): check an existing project's dependencies against the catalog
+- [Agent skill: skill-scout](skills/skill-scout/SKILL.md): find, vet, install and remove further agent skills, with the user's approval
 - [README](README.md): install, MCP setup, CLI usage, ranking method, known gaps
 - [MCP server](blockcat/mcp_server.py): tools search_blocks, get_block, find_alternatives, list_capabilities (stdio, `blocks mcp`)
 - [CLI](blockcat/cli.py): `blocks search | show | alt | caps | index | mcp`

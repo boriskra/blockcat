@@ -89,3 +89,11 @@ If nothing fits, say so and write the code yourself. A weak match is worse than 
 - Coverage is wide but not complete: Java, .NET and container images are not in the public data, Go coverage is thin, and some popular packages are missing. A missing package is not evidence against it.
 - Capabilities come from keyword rules; about one block in ten is filed as `other`. If a capability filter returns nothing, search without it.
 - The rank measures use and maintenance, not quality or security. It does not replace reading the docs, checking advisories, or the project's own rules for dependencies.
+
+## Related skills
+
+This skill answers "which block for this job?". Three more ship beside it:
+
+- `solve-with-blocks`: take a whole problem from a description to a working, tested solution built from blocks.
+- `block-audit`: check the dependencies a project already has and propose swaps.
+- `skill-scout`: find, vet and install another agent skill when the task needs know-how none of these have.

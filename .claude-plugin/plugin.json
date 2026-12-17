@@ -1,9 +1,9 @@
 {
   "name": "blockcat",
-  "version": "0.1.0",
-  "description": "Find well-used, maintained libraries and MCP servers for a job instead of writing them from scratch. A skill plus an MCP server over a catalog of about 22,600 building blocks ranked by evidence of use and maintenance.",
+  "version": "0.2.0",
+  "description": "Solve problems by assembling well-used, maintained libraries and MCP servers instead of writing them from scratch. Four skills (pick a block, solve a whole problem, audit a project's dependencies, find and vet further skills) plus an MCP server over a catalog of about 22,600 building blocks ranked by evidence of use and maintenance.",
   "license": "MIT",
-  "keywords": ["dependencies", "libraries", "mcp", "package-search", "building-blocks"],
+  "keywords": ["dependencies", "libraries", "mcp", "package-search", "building-blocks", "skills"],
   "mcpServers": {
     "blockcat": {
       "command": "python3",

@@ -54,27 +54,44 @@ The first command builds a local SQLite index (`data/blocks.db`, about 90 MB) fr
 
 ## Use it from an agent
 
-### Agent skill
+### Agent skills
 
-[skills/blockcat/](skills/blockcat/SKILL.md) is an [Agent Skill](https://agentskills.io): it tells an agent when to look for a building block instead of writing code, how to query the catalog, how to read manifests and ranks, and how to pick. It works with the MCP server below or, without it, through the command line.
+Four [Agent Skills](https://agentskills.io) live in [skills/](skills/). They work with the MCP server below or, without it, through the command line.
 
-**Claude Code, as a plugin** (skill and MCP server together; needs `python3` on PATH):
+| Skill | Use it when | What it does |
+| --- | --- | --- |
+| [blockcat](skills/blockcat/SKILL.md) | you need one library or MCP server for a job | tells an agent when to look for a block instead of writing code, how to query the catalog, read manifests and ranks, and pick |
+| [solve-with-blocks](skills/solve-with-blocks/SKILL.md) | someone brings a problem, not a library question | frames the problem, splits it into parts, fills each part with the cheapest thing that works (nothing, the standard library, a block, new code), writes a bill of blocks, builds a thin slice first and proves the result |
+| [block-audit](skills/block-audit/SKILL.md) | a project already has dependencies | checks each direct dependency against the catalog, flags weak ones with alternatives, and changes nothing without approval |
+| [skill-scout](skills/skill-scout/SKILL.md) | the task needs know-how none of these have | finds candidate skills, downloads them into quarantine, scans and reads them, asks the user, installs at a pinned commit and records the source |
+
+Try them: ask an agent that has the skills "build me a script that watches a product page and emails me when the price drops", "audit this project's dependencies", or "find a skill for filling in PDF forms". The helper scripts also run by hand:
+
+```
+python3 skills/solve-with-blocks/scripts/plan_blocks.py --lang python "fetch pages: http client with retries" "read prices: html parser | css selectors"
+python3 skills/block-audit/scripts/audit_deps.py path/to/project
+python3 skills/skill-scout/scripts/skillscout.py sources pdf documents
+```
+
+skill-scout never installs on its own say-so: fetching, scanning and installing are separate steps, and the skill tells the agent to get the user's yes before the last one. Its scan is a pattern check, not a guarantee.
+
+**Claude Code, as a plugin** (all four skills and the MCP server together; needs `python3` on PATH):
 
 ```
 /plugin marketplace add boriskra/blockcat
 /plugin install blockcat@blockcat
 ```
 
-**Claude Code, skill only** (after the install steps above):
+**Claude Code, skills only** (after the install steps above):
 
 ```
 mkdir -p ~/.claude/skills
-ln -s "$PWD/skills/blockcat" ~/.claude/skills/blockcat     # or: cp -r skills/blockcat ~/.claude/skills/
+for s in blockcat solve-with-blocks block-audit skill-scout; do ln -s "$PWD/skills/$s" ~/.claude/skills/$s; done     # or cp -r
 ```
 
 Use `.claude/skills/` inside a project instead of `~/.claude/skills/` to enable it for one project only.
 
-**Other harnesses:** copy or link `skills/blockcat` into the folder your harness loads Agent Skills from. The skill runs the catalog through `scripts/blocks.py`, which uses the `blocks` command if it is installed, then `$BLOCKCAT_HOME` (a path to this checkout), then the checkout the skill sits in. If your harness has no skill support, paste the body of `SKILL.md` into its instructions and connect the MCP server.
+**Other harnesses:** copy or link the folders under `skills/` into the folder your harness loads Agent Skills from (often `.agents/skills/`). Each skill runs the catalog through its own `scripts/blocks.py`, which uses the `blocks` command if it is installed, then `$BLOCKCAT_HOME` (a path to this checkout), then the checkout the skill sits in. If your harness has no skill support, paste the body of `SKILL.md` into its instructions and connect the MCP server.
 
 
 ### MCP server
