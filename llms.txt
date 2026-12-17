@@ -25,6 +25,8 @@ net.http-client, net.retry-resilience, net.rate-limit, net.websocket-realtime, n
 ## Optional
 
 - [Manifesto](MANIFESTO.md): why building blocks with evidence matter, for people
+- [Building blocks spec](docs/building-blocks-spec.md): design for manifests, public evidence, agent usage records and scoring
+- [Skill project research](research/skill-projects/README.md): top 25 agent skill projects by user activity, December 2026, with data
 - [Ranking eval](eval/results.md): 30 agent tasks, hit@3 26/30 on the public data
 - [Build script](build/build_catalog.py): CSV inventory to catalog
 - [Harvest scripts](harvest/): how the inventory was fetched from each registry

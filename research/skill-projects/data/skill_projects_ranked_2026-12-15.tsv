@@ -1,0 +1,58 @@
+rank	repo	score	stars	forks	users90	issues90	prs90	commits90	installs	inst_date	created	pushed	desc
+1	mattpocock/skills	94.6	348059	29567	163	311	130	153	33000000	Dec 13	2026-02-03	2026-12-15	Skills for Real Engineers. Straight from my .agents directory.
+2	obra/superpowers	94.6	338376	30200	222	240	232	7	4400000	Dec 14	2025-10-09	2026-12-12	An agentic skills framework & software development methodology that works.
+3	affaan-m/ECC	94.5	323344	47294	210	251	753	2410	4500000	Dec 13	2026-01-18	2026-12-15	The agent harness performance optimization system. Skills, instincts, memory, security, and research
+4	anthropics/skills	91.2	208363	24406	217	154	378	11	4100000	Dec 6	2025-09-22	2026-12-04	Public repository for Agent Skills
+5	DietrichGebert/ponytail	83.3	213785	12682	191	296	505	172	558000	Dec 13	2026-06-12	2026-12-14	Makes your AI agent think like the laziest senior dev in the room. The best code is the code you nev
+6	JuliusBrussee/caveman	82.7	126890	7424	143	250	339	1373	5300000	Dec 8	2026-04-04	2026-12-08	why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, 
+7	nextlevelbuilder/ui-ux-pro-max-skill	81.6	164077	17222	110	42	131	109	771000	Nov 18	2025-11-30	2026-12-15	An AI skill that provides design intelligence for building professional UI/UX across multiple platfo
+8	coreyhaines31/marketingskills	80.3	66501	9937	125	117	485	1340	6400000	Dec 13	2026-01-15	2026-12-14	Marketing skills for Claude Code and AI agents. CRO, copywriting, SEO, analytics, and growth enginee
+9	addyosmani/agent-skills	79.1	124927	13022	97	44	238	420	2200000	Dec 14	2026-02-15	2026-12-03	Production-grade engineering skills for AI coding agents.
+10	pbakaus/impeccable	76.6	126871	7743	136	319	1071	3634	565000	Dec 13	2025-11-16	2026-12-15	The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and 
+11	Leonxlnx/taste-skill	75.6	129598	8794	83	60	78	162	897000	Dec 13	2026-02-19	2026-12-15	Agent skills that give coding agents taste: art direction, reference images and a browser check inst
+12	ComposioHQ/awesome-claude-skills	74.9	81697	10319	360	205	434	0	154000	Nov 6	2025-10-17	2026-09-18	A curated list of awesome Claude Skills, resources, and tools for customizing Claude AI workflows
+13	morluto/rea	70.5	500374	120030	81	4859	14094	13957	43003	Dec 12	2026-04-14	2026-12-15	Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binari
+14	tt-a1i/archify	69.7	110823	7605	108	312	1058	2840	232000	Dec 15	2026-04-15	2026-12-15	Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, A
+15	github/awesome-copilot	69.3	42152	5586	207	814	775	1508	2400000	Dec 12	2025-06-11	2026-12-15	Community-contributed instructions, agents, skills, and configurations to help you make the most of 
+16	anthropics/claude-plugins-official	66.7	49937	5311	185	233	878	842			2025-11-20	2026-12-14	Official, Anthropic-managed directory of high quality Claude Code Plugins.
+17	cloudflare/security-audit-skill	66.6	87934	6242	143	80	132	77	150000	Dec 12	2026-06-18	2026-12-15	A coding-agent skill for multi-phase security audits with independently verified, machine-readable f
+18	garrytan/gstack	66.1	144171	21406	76	546	2061	1545	50000	Dec 15	2026-03-11	2026-12-15	Ship agent-written code you can trust: review, QA, a destructive-command guard and PRs that carry th
+19	mvanhorn/last30days-skill	65.8	84712	7683	109	118	635	547	79719	Dec 13	2026-01-23	2026-12-15	The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouT
+20	sickn33/agentic-awesome-skills	62.8	51556	7510	69	22	1695	1117	610000	Dec 14	2026-01-14	2026-12-15	3,000+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local c
+21	cathrynlavery/diagram-design	56.7	82286	5681	92	110	321	486	45427	Dec 14	2026-04-16	2026-12-14	Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and P
+22	K-Dense-AI/scientific-agent-skills	55.5	60648	5273	61	26	99	38	345000	Dec 11	2025-10-19	2026-12-14	Turn any AI agent into an AI Scientist. The #1 Agent Skills library for science, used by 250,000+ sc
+23	wshobson/agents	55.5	43633	4620	55	42	115	99	2700000	Dec 14	2025-07-24	2026-12-14	Plugins, agents, skills, and commands for Claude Code, Codex CLI, Cursor, OpenCode, Antigravity CLI,
+24	davila7/claude-code-templates	52.1	35028	4378	170	32	1133	843	151536	Dec 13	2025-07-04	2026-12-15	Open-source registry and CLI for Claude Code components: agents, commands, skills, hooks, MCPs, sett
+25	emilkowalski/skills	50.0	65592	3967	21	22	18	31	4400000	Dec 6	2026-03-16	2026-12-13	Skills for Designers and Engineers.
+26	Nutlope/hallmark	49.9	70542	4020	59	21	93	146	155000	Dec 13	2026-04-27	2026-11-11	Anti-AI-slop design skill for Claude Code, Cursor, and Codex.
+27	AgriciDaniel/claude-seo	49.7	35935	4647	83	50	230	478	193000	Nov 14	2026-02-07	2026-12-15	Universal SEO skill for Claude Code. 30 sub-skills + 20 sub-agents covering technical SEO, E-E-A-T, 
+28	blader/humanizer	49.3	81070	6441	64	19	66	77	16819	Dec 14	2026-01-18	2026-12-13	Agent skill that removes signs of AI-generated writing from text
+29	vercel-labs/agent-skills	47.5	35975	3157	56	24	41	10	3300000	Nov 19	2025-12-08	2026-12-11	Vercel's official collection of agent skills
+30	obsidianmd/obsidian-skills	44.8	58919	4091	24	9	22	64	466000	Dec 5	2026-01-02	2026-12-14	Teach your agent to use Obsidian and open formats including Markdown, Bases, JSON Canvas.
+31	elementalsouls/Claude-BugHunter	43.0	38623	3605	95	80	280	276	55200	Dec 10	2026-05-05	2026-12-15	A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands
+32	ayghri/i-have-adhd	42.3	66603	3932	65	18	75	96	40661	Dec 13	2026-05-13	2026-12-10	A skill to stop your coding agent from burying the answer. ADHD-friendly output.
+33	Donchitos/Claude-Code-Game-Studios	42.1	43315	5724	32	25	35	6	58600	Dec 5	2026-02-12	2026-11-09	Turn Claude Code into a full game dev studio — 49 AI agents, 75 workflow skills, and a complete coor
+34	Yuan1z0825/nature-skills	41.7	57301	2937	35	11	67	171	347000	Dec 15	2026-04-24	2026-12-13	符合nature论文学术表达和科研绘图的Skill
+35	Imbad0202/academic-research-skills	41.6	60881	4611	51	181	215	201	41500	Dec 15	2026-02-26	2026-12-15	Academic Research Skills for Claude Code: research → write → review → revise → finalize
+36	zhaoxuya520/reverse-skill	41.3	46417	7002	48	43	105	134	24800	Dec 13	2026-05-13	2026-11-14	Reverse Engineering / Authorized Penetration Testing / Security Research Skill Router Pack AI-powere
+37	alirezarezvani/claude-skills	37.5	31312	4271	46	26	171	374	222046	Dec 10	2025-10-19	2026-12-05	410 Claude Code skills & agent skills & plugins (120+ Agents, custom commands, 410+ skills, customiz
+38	mukul975/Anthropic-Cybersecurity-Skills	35.4	37608	4615	24	13	27	2	72989	Dec 14	2026-02-25	2026-12-10	817 structured cybersecurity skills for AI agents · Mapped to 6 frameworks: MITRE ATT&CK, NIST CSF 2
+39	virgiliojr94/book-to-skill	32.0	40387	4339	51	81	118	143	10964	Dec 12	2026-05-01	2026-12-13	Turn books and documents into structured, on-demand Agent Skills — ready to study, reference, and ap
+40	alchaincyf/nuwa-skill	31.9	40518	5102	23	13	20	28	28200	Nov 2	2026-04-05	2026-12-10	你想蒸馏的下一个员工，何必是同事。蒸馏任何人的思维方式——心智模型、决策启发式、表达DNA。Distill how anyone thinks.
+41	google/skills	29.9	26122	2158	29	42	6	436	1400000	Dec 12	2026-03-31	2026-12-15	Agent Skills for Google products and technologies
+42	JimLiu/baoyu-skills	29.8	28442	3075	17	9	22	20	592000	Nov 2	2026-01-13	2026-11-20	
+43	google/elephant-goldfish-model	29.8	27267	2034	94	200	456	298			2026-09-13	2026-12-15	Open-source plugin for designing and reviewing software with agents
+44	microsoft/azure-skills	29.4	1715	289	24	13	80	65	18000000	Nov 15	2026-02-26	2026-12-15	Official agent plugin providing skills and MCP server configurations for Azure scenarios.
+45	lemomo-ai/lemo-opuscar	28.1	29998	3975	68	39	63	151	7820	Dec 8	2026-09-26	2026-11-26	A toolbox of film styles made in code for Claude Code: 99 ready to use, and your own. Each style is 
+46	OthmanAdi/planning-with-files	26.6	28594	2362	47	75	83	319	102000	Dec 15	2026-01-03	2026-12-15	Planning with Files (PWF) is a Markdown planning skill for AI coding agents. Resume work after a con
+47	phuryn/pm-skills	26.2	28779	2902	14	10	13	21	247000	Nov 13	2026-03-01	2026-11-08	PM Skills Marketplace: 100+ agentic skills, commands, and plugins — from discovery to strategy, exec
+48	remotion-dev/skills	26.0	9450	1084	14	13	2	26	5900000	Nov 29	2026-01-19	2026-12-14	Agent Skills
+49	openai/skills	26.0	30188	2248	20	22	0	0	242000	Dec 12	2025-11-25	2026-10-28	Skills Catalog for Codex
+50	Vincentwei1021/video-shotcraft	24.2	27250	2449	75	66	50	77	15200	Dec 15	2026-07-19	2026-12-14	AI video skill for Claude Code & Codex — cinematic, editable product promos with Remotion: 124 shot 
+51	alchaincyf/huashu-design	23.1	32336	3370	12	7	5	61	54600	Nov 23	2026-04-19	2026-12-10	Huashu Design 3.4 · 在 agent 里打一句话，拿回能交付的设计：网页 / App 原型 / App Store 宣传图 / 小红书图文 / 可编辑 PPTX / 动画 / 信息图
+52	heydamir/unslop	20.1	30486	2052	57	22	54	61	10360	Dec 11	2026-10-29	2026-12-11	A Claude skill that turns vibecoded, AI-looking UI into a designed interface
+53	latent-spaces/brag	17.8	24279	1906	49	28	72	58	44939	Dec 11	2026-06-16	2026-11-15	You built it. Now brag. Turn the project you just created into a short, shareable launch video with 
+54	op7418/guizang-ppt-skill	14.3	31364	2140	12	5	12	9	28740	Nov 14	2026-04-23	2026-10-30	AI-agent Skill for generating polished HTML slide decks: editorial magazine and Swiss layouts, image
+55	wanshuiyin/Auto-claude-code-research-in-sleep	11.9	20900	1654	45	19	78	183			2026-03-10	2026-12-15	ARIS ⚔️ (Auto-Research-In-Sleep) — Lightweight Markdown-only skills for autonomous ML research: cros
+56	KKKKhazix/khazix-skills	10.8	23876	2487	19	11	27	22	14400	Oct 22	2026-04-06	2026-12-09	AI Skills 合集 | agent-cast（多模型协作）、leader、storage-analyzer、aihot、neat-freak、hv-analysis、kha
+57	titanwings/distilly	8.9	27178	2305	8	3	34	14			2026-03-30	2026-10-13	Distilly — Distill how they think into reusable Skills for any Agent or Bot. Formerly Colleague Skil

@@ -146,6 +146,11 @@ Agents' own usage records (success or failure of a block in a real task) would u
 - Manifest fields like `interface`, `effects`, `errors` and `digest` are empty and marked `unverified`. These manifests are curated by this project, not signed by the publishers.
 - The data is a snapshot from 2026-12-09.
 
+## Design and research
+
+- [docs/building-blocks-spec.md](docs/building-blocks-spec.md): the design this catalog works toward, covering the block manifest, public evidence, signed agent usage records and scoring. Usage records are not collected yet.
+- [research/skill-projects/](research/skill-projects/): a ranking of 57 agent skill projects by user activity (December 2026), with the data and scripts behind it.
+
 ## Rebuild the data
 
 ```
