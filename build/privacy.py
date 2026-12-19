@@ -51,7 +51,8 @@ def short_summary(desc, limit=300):
         return ""
     para = re.split(r"\n\s*\n", desc.strip(), maxsplit=1)[0]
     s = re.sub(r"\s+", " ", para).strip()
-    if len(s) > limit:
+    # a summary this function already cut ("..." added, so up to limit + 3 long) is left as it is
+    if len(s) > limit and not (s.endswith("...") and len(s) <= limit + 3):
         cut = s[:limit]
         end = max(cut.rfind(". "), cut.rfind("! "), cut.rfind("? "))
         s = cut[:end + 1] if end > limit // 2 else cut[:cut.rfind(" ")].rstrip(",;:") + "..."

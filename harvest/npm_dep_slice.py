@@ -1,8 +1,7 @@
 import os
 import sys, json, urllib.request, urllib.parse, concurrent.futures as cf
-sys.path.insert(0, os.path.join(os.environ.get('HARVEST_ROOT', '.'), './bulk/scripts'))
 from common import *
-d = json.load(open(RAW + '/npm_search.json'))
+d = json.load(open(need('npm_search.json', 'npm_bulk.py')))
 A, B, TAG = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]
 cand = [x['name'] for x in d if (x['downloads_monthly'] or 0) >= 100000 or int(x['dependents'] or 0) >= 100]
 cand = cand[A:B]

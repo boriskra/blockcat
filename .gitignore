@@ -2,7 +2,7 @@
 data/blocks.db
 data/blocks.db.tmp
 data/catalog.jsonl
-# raw inventories go in GitHub releases, not git
+# inventories are made by build/catalog_to_csv.py or a harvest, and stay out of git
 *.csv
 harvest/bulk/
 __pycache__/

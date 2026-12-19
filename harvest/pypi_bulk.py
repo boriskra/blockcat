@@ -1,12 +1,15 @@
 import os
 import sys, json, concurrent.futures as cf, re
-from packaging.version import Version
-sys.path.insert(0, os.path.join(os.environ.get('HARVEST_ROOT', '.'), './bulk/scripts'))
+try:
+    from packaging.version import Version
+except ImportError:
+    sys.exit('pypi_bulk.py needs the packaging library: pip install packaging')
 from common import *
 N = int(sys.argv[1]) if len(sys.argv) > 1 else 5000
 S = int(sys.argv[2]) if len(sys.argv) > 2 else 0
 SUF = sys.argv[3] if len(sys.argv) > 3 else ''
 top = getj('https://raw.githubusercontent.com/hugovk/top-pypi-packages/main/top-pypi-packages.min.json')
+json.dump(top, open(RAW + '/top-pypi-packages.json', 'w'))  # normalize.py reads it too
 json.dump({'last_update': top['last_update']}, open(RAW + '/pypi_top_meta.json', 'w'))
 rows = top['rows'][S:N]
 PRE = re.compile(r'(a|b|rc|dev|alpha|beta|pre|c)\d*', re.I)

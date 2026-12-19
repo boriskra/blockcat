@@ -1,6 +1,5 @@
 import os
 import sys, json, time
-sys.path.insert(0, os.path.join(os.environ.get('HARVEST_ROOT', '.'), './bulk/scripts'))
 from common import *
 N = int(sys.argv[1]) if len(sys.argv) > 1 else 3000
 out = []; url = 'https://crates.io/api/v1/crates?sort=downloads&per_page=100'

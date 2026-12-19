@@ -1,11 +1,11 @@
 import os
 import sys, json, concurrent.futures as cf
-sys.path.insert(0, os.path.join(os.environ.get('HARVEST_ROOT', '.'), './bulk/scripts'))
 from common import *
-exec(open(os.path.join(os.environ.get('HARVEST_ROOT', '.'), './bulk/scripts/go_bulk.py')).read().split('def one(it):')[0].split("md = get(")[0])
-src = open(os.path.join(os.environ.get('HARVEST_ROOT', '.'), './bulk/scripts/go_bulk.py')).read()
+import re, urllib.request
+# reuse esc() and importers() from go_bulk.py without running its harvest
+src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'go_bulk.py')).read()
 exec(src[src.index('def esc'):src.index('def one(it):')])
-rs = [json.loads(l) for l in open(RAW + '/go.jsonl')]
+rs = [json.loads(l) for l in open(need('go.jsonl', 'go_bulk.py'))]
 todo = [r for r in rs if r.get('importing_modules') is None]
 def fix(r):
     im, ip = importers(r['module'])

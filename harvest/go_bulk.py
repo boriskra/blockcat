@@ -1,6 +1,5 @@
 import os
 import sys, json, re, concurrent.futures as cf, urllib.request
-sys.path.insert(0, os.path.join(os.environ.get('HARVEST_ROOT', '.'), './bulk/scripts'))
 from common import *
 md = get('https://raw.githubusercontent.com/avelino/awesome-go/main/README.md')
 open(RAW + '/awesome-go.md', 'w').write(md)

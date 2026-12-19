@@ -1,6 +1,5 @@
 import os
 import sys, json, concurrent.futures as cf
-sys.path.insert(0, os.path.join(os.environ.get('HARVEST_ROOT', '.'), './bulk/scripts'))
 from common import *
 which = sys.argv[1]; N = int(sys.argv[2])
 if which == 'packagist':

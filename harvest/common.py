@@ -1,9 +1,43 @@
-import os
+"""Shared by the harvest scripts: where files go, the survey date, and a polite HTTP helper.
+
+Files go under harvest/bulk/ (raw registry responses in raw/, CSVs in out/), or under $HARVEST_ROOT/bulk/ when that is set.
+Every script takes --survey-date YYYY-MM-DD, the day "released in the last 12 months" is counted from. The default is today (UTC).
+Use the same date for every script of one survey, and for build/build_catalog.py.
+"""
 import json, time, urllib.request, urllib.error, datetime, re, sys, os
 UA = 'inventory-survey (research)'
-NOW = datetime.datetime(2026, 12, 9, tzinfo=datetime.timezone.utc)
+
+
+def _survey_date(argv):
+    """Take --survey-date out of argv, so the scripts' positional arguments keep their places."""
+    day = None
+    for i, a in enumerate(argv):
+        if a == '--survey-date' and i + 1 < len(argv):
+            day = argv[i + 1]; del argv[i:i + 2]; break
+        if a.startswith('--survey-date='):
+            day = a.split('=', 1)[1]; del argv[i]; break
+    try:
+        d = datetime.date.fromisoformat(day) if day else datetime.datetime.now(datetime.timezone.utc).date()
+    except ValueError:
+        sys.exit('--survey-date must be YYYY-MM-DD, got %r' % day)
+    return datetime.datetime(d.year, d.month, d.day, tzinfo=datetime.timezone.utc)
+
+
+NOW = _survey_date(sys.argv)
 FETCHED = NOW.strftime('%Y-%m-%d')
-RAW = os.path.join(os.environ.get('HARVEST_ROOT', '.'), './bulk/raw')
+BULK = os.path.join(os.environ.get('HARVEST_ROOT') or os.path.dirname(os.path.abspath(__file__)), 'bulk')
+RAW = os.path.join(BULK, 'raw')
+OUT = os.path.join(BULK, 'out')
+os.makedirs(RAW, exist_ok=True)
+
+
+def need(name, made_by):
+    """Path of a raw file another script writes; stop with a clear message if it is not there yet."""
+    p = os.path.join(RAW, name)
+    if not os.path.exists(p):
+        sys.exit('%s is missing: run harvest/%s first (see harvest/README.md)' % (p, made_by))
+    return p
+
 
 def get(url, tries=4, binary=False, timeout=60, limit=None):
     for i in range(tries):

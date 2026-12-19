@@ -170,11 +170,23 @@ Agents' own usage records (success or failure of a block in a real task) would u
 
 ## Rebuild the data
 
+The catalog is built from an inventory CSV with one row per block. The catalog keeps every registry fact the build reads, so the inventory can be written back out of it:
+
 ```
+python build/catalog_to_csv.py                # data/catalog.jsonl.gz -> building_blocks_public.csv
 python build/build_catalog.py building_blocks_public.csv --out data --public
 ```
 
-`building_blocks_public.csv` is the filtered inventory, attached to the GitHub release rather than kept in git. It has the same personal-data scrubbing as the catalog (below), so a rebuild from it matches the published catalog except for a few dozen blocks whose capabilities were picked using the longer original descriptions. The scripts that fetched the inventory from each registry are in [harvest/](harvest/), and `build/export_public_csv.py` makes the public CSV from a fresh harvest.
+Use this to change the build (taxonomy rules, scoring, license classes) and rebuild without fetching anything. The rebuilt catalog matches the published one except for about a hundred blocks (under 1%): the published catalog was classified with the registries' full descriptions, and the catalog keeps only the first paragraph, so those blocks get somewhat different capabilities, and a few lose or gain a warning. `tests/test_rebuild.py` checks this. `build/catalog_to_csv.py` lists what else the recovered inventory approximates.
+
+For fresh data, run the scripts in [harvest/](harvest/) (the command sequence is in [harvest/README.md](harvest/README.md)), then:
+
+```
+python build/export_public_csv.py harvest/bulk/out/building_blocks.csv building_blocks_public.csv
+python build/build_catalog.py building_blocks_public.csv --out data --public --survey-date 2027-01-15
+```
+
+`export_public_csv.py` applies the personal-data scrubbing described below and leaves out Docker Hub rows. Give the build the same `--survey-date` as the harvest.
 
 ## Personal data
 

@@ -1,6 +1,5 @@
 import os
 import sys, json, urllib.parse, concurrent.futures as cf
-sys.path.insert(0, os.path.join(os.environ.get('HARVEST_ROOT', '.'), './bulk/scripts'))
 from common import *
 KW = """http server framework web api rest graphql express koa fastify router middleware cli command-line terminal
 parser json yaml xml csv markdown html css sass postcss babel typescript compiler bundler webpack rollup vite esbuild
