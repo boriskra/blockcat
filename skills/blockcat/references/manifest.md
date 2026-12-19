@@ -40,7 +40,7 @@
 |---|---|
 | `license` | Normalized SPDX expression where one could be recognized. |
 | `license_raw` | The registry's own license string, when it was a short license name. |
-| `license_class` | `permissive`, `copyleft`, `not-open-or-custom`, `unrecognized` or `unknown`. |
+| `license_class` | `permissive` (every license in the expression is on a fixed list of permissive licenses, or an `OR` branch is), `copyleft` (GPL family, MPL, EPL and similar, including file-level copyleft), `not-open-or-custom` (source-available or restricted terms such as BUSL, Elastic, non-commercial CC, `LicenseRef-*`), `unrecognized` (a license field we could not classify) or `unknown` (no license field). |
 | `provenance` | Build provenance or signatures. Not collected yet. |
 | `curation` | Who produced the manifest. `publisher_signed: false` means the catalog wrote it from public metadata, not the package author. |
 

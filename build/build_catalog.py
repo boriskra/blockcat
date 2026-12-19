@@ -35,7 +35,45 @@ SPDX = {
     "artistic-2.0": "Artistic-2.0", "epl-2.0": "EPL-2.0", "agpl-3.0": "AGPL-3.0", "wtfpl": "WTFPL",
 }
 NOT_OPEN = re.compile(r"see license|unlicensed$|proprietary|commercial|all rights reserved|custom|other/proprietary|^none$", re.I)
-COPYLEFT = re.compile(r"\b(a?gpl|lgpl|sspl|eupl|busl|elastic license)", re.I)
+
+# License classes. "permissive" is an allowlist: an identifier that is on none of these lists is
+# "unrecognized", never permissive. Identifiers are compared in lower case.
+PERMISSIVE = {x.lower() for x in """
+    MIT MIT-0 MIT-CMU X11 curl HPND ISC 0BSD Unlicense CC0-1.0 WTFPL Zlib NCSA BSL-1.0 BlueOak-1.0.0 UPL-1.0
+    Apache-2.0 Apache-1.1 AFL-2.1 AFL-3.0 PostgreSQL Ruby Artistic-2.0 ZPL-2.1 TCL OLDAP-2.8 bzip2-1.0.6
+    BSD BSD-2-Clause BSD-3-Clause BSD-4-Clause BSD-3-Clause-Clear BSD-3-Clause-LBNL BSD-3-Clause-Modification
+    BSD-2-Clause-Views BSD-2-Clause-Patent
+    PSF-2.0 Python-2.0 Python-2.0.1 CNRI-Python Unicode-DFS-2016 Unicode-3.0 W3C W3C-20150513
+    OFL-1.1 CC-BY-3.0 CC-BY-3.0-US CC-BY-4.0
+    Apache Apache2 Apache2.0 BSD3 BSD-3 Expat ISCL PSF CC0 MIT-License
+""".split()}  # the last line: common non-SPDX spellings of licenses above
+COPYLEFT = re.compile(r"^(a?gpl|lgpl|apgl|mpl|epl|eupl|osl|cddl|cecill|odbl|cc-by-sa)", re.I)
+SOURCE_AVAILABLE = re.compile(r"^(licenseref-|busl|sspl|fsl-|sul-|elastic|elv2$|polyform|commons-clause|cc-by-(nc|nd))", re.I)
+_SEVERITY = ["permissive", "copyleft", "unrecognized", "not-open-or-custom"]  # best to worst
+
+
+def _license_id_class(tok):
+    t = tok.strip().lower()
+    if t in PERMISSIVE:
+        return "permissive"
+    if SOURCE_AVAILABLE.search(t):
+        return "not-open-or-custom"
+    if COPYLEFT.search(t):
+        return "copyleft"
+    return "unrecognized"
+
+
+def license_class(expr):
+    """Class of a flat license expression (ids joined by OR / AND / WITH, no parentheses).
+
+    AND takes the worst class of its parts, OR the best (the user may pick that branch),
+    and `X WITH exception` is classed as X.
+    """
+    best = len(_SEVERITY) - 1
+    for alt in re.split(r" OR ", expr):
+        worst = max(_SEVERITY.index(_license_id_class(re.split(r" WITH ", term)[0])) for term in re.split(r" AND ", alt))
+        best = min(best, worst)
+    return _SEVERITY[best]
 
 PLATFORM = re.compile(r"(^|[-_/.])(linux|darwin|macos|win32|windows|freebsd|android|openharmony|sunos|aix|netbsd|openbsd)"
                       r"([-_](x64|x86_64|arm64|aarch64|ia32|x86|arm|armv7|riscv64|s390x|ppc64|ppc64le|loong64|mips64el|universal|amd64|gnu|musl|msvc|eabi))+", re.I)
@@ -111,16 +149,17 @@ def purl(eco, name):
 
 
 def spdx(lic):
+    """Return (license expression or None, class) for a registry license field."""
     if not lic:
         return None, "unknown"
     l = lic.strip()
     s = SPDX.get(l.lower())
     if s:
-        return s, ("copyleft" if COPYLEFT.search(s) else "permissive")
+        return s, license_class(s)
     if NOT_OPEN.search(l):
         return None, "not-open-or-custom"
     if re.fullmatch(r"[A-Za-z0-9.+-]+( (OR|AND|WITH) [A-Za-z0-9.+-]+)*", l) and len(l) < 60:
-        return l, ("copyleft" if COPYLEFT.search(l) else "permissive")
+        return l, license_class(l)
     return None, "unrecognized"
 
 
@@ -324,7 +363,7 @@ def main():
 
         unverified = ["digest", "interface", "errors", "effects", "dependencies", "runtime", "config", "examples",
                       "tests", "provenance", "scorecard"]
-        if not lic_spdx:
+        if not lic_spdx or lic_class == "unrecognized":
             unverified.append("license")
         lang = ECOSYSTEM_LANG.get(b["eco"])
         if b["kind"] == "mcp-server" and b.get("package"):
