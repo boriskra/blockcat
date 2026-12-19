@@ -2,7 +2,7 @@
 
 String manipulation, Unicode, case, slugs, diffing.
 
-499 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
+496 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
 
 ## javascript (256)
 
@@ -124,7 +124,7 @@ String manipulation, Unicode, case, slugs, diffing.
 | `pkg:composer/wikimedia/utfnormal` | 0.49 | Contains Unicode normalization routines, including both pure PHP implementations and automatic use of the 'int |
 | `pkg:composer/laravolt/avatar` | 0.49 | Turn name, email, and any other string into initial-based avatar or gravatar. |
 
-## ruby (25)
+## ruby (22)
 
 | block | rank | summary |
 |---|---|---|
@@ -134,9 +134,7 @@ String manipulation, Unicode, case, slugs, diffing.
 | `pkg:gem/unicode-emoji` | 0.83 | [Emoji 18.0] Provides Unicode Emoji data and regexes, incorporating the latest Unicode and Emoji standards. In |
 | `pkg:gem/mustermann` | 0.81 | Mustermann is your personal string matching expert. As an expert in the field of strings and patterns, Musterm |
 | `pkg:gem/diff-lcs` | 0.78 | Diff::LCS computes the difference between two Enumerable sequences using the McIlroy-Hunt longest common subse |
-| `pkg:gem/colored2` | 0.78 | This is a heavily modified fork of http://github.com/defunkt/colored gem, with many sensible pull requests com |
 | `pkg:gem/carrierwave` | 0.78 | Upload files in your Ruby applications, map them to a range of ORMs, store them on different backends. |
-| `pkg:gem/jaro_winkler` | 0.73 | jaro_winkler is an implementation of Jaro-Winkler \ distance algorithm which is written in C extension and wil |
 | `pkg:gem/simpleidn` | 0.68 | This gem allows easy conversion from punycode ACE strings to unicode UTF-8 strings and vice-versa. |
 | `pkg:gem/fluent-plugin-rewrite-tag-filter` | 0.64 | Fluentd Output filter plugin. It has designed to rewrite tag like mod_rewrite. Re-emmit a record with rewrited |
 | `pkg:gem/babosa` | 0.62 | A library for creating slugs. Babosa an extraction and improvement of the string code from FriendlyId, intende |
@@ -152,7 +150,6 @@ String manipulation, Unicode, case, slugs, diffing.
 | `pkg:gem/stringio` | 0.50 | Pseudo `IO` class from/to `String`. |
 | `pkg:gem/re2` | 0.49 | Ruby bindings to RE2, "a fast, safe, thread-friendly alternative to backtracking regular expression engines li |
 | `pkg:gem/awrence` | 0.44 | Have you ever needed to automatically convert Ruby-style snake_case to CamelCase or camelBack hash keys? |
-| `pkg:gem/ancestry` | 0.42 | Ancestry allows the records of a ActiveRecord model to be organized in a tree structure, using the materialize |
 
 ## go (3)
 

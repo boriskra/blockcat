@@ -2,7 +2,7 @@
 
 Parse command-line arguments and build CLI apps.
 
-613 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
+612 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
 
 ## javascript (406)
 
@@ -136,7 +136,7 @@ Parse command-line arguments and build CLI apps.
 | `mcp:io.github.ayuanxx-max/signoff-cli` | 0.38 | Five gates that make an agent's 'done' provable: run them, read the verdict, audit the record. |
 | `mcp:io.github.SAP-samples/hana-cli` | 0.36 | 150+ SAP HANA database tools as MCP tools for AI assistants |
 
-## ruby (9)
+## ruby (8)
 
 | block | rank | summary |
 |---|---|---|
@@ -145,7 +145,6 @@ Parse command-line arguments and build CLI apps.
 | `pkg:gem/flipper` | 0.70 | Beautiful, performant feature flags for Ruby and Rails. |
 | `pkg:gem/commander` | 0.68 | The complete solution for Ruby command-line executables. Commander bridges the gap between other terminal rela |
 | `pkg:gem/thor` | 0.64 | Thor is a toolkit for building powerful command-line interfaces. |
-| `pkg:gem/byebug` | 0.62 | Byebug is a Ruby debugger. It's implemented using the TracePoint C API for execution control and the Debug Ins |
 | `pkg:gem/clamp` | 0.53 | Clamp provides an object-model for command-line utilities. It handles parsing of command-line options, and gen |
 | `pkg:gem/optparse` | 0.48 | OptionParser is a class for command-line option analysis. It is much more advanced, yet also easier to use, th |
 | `pkg:gem/dry-cli` | 0.41 | Common framework to build command line interfaces with Ruby |

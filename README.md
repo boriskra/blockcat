@@ -177,7 +177,7 @@ python build/catalog_to_csv.py                # data/catalog.jsonl.gz -> buildin
 python build/build_catalog.py building_blocks_public.csv --out data --public
 ```
 
-Use this to change the build (taxonomy rules, scoring, license classes) and rebuild without fetching anything. The rebuilt catalog matches the published one except for about a hundred blocks (under 1%): the published catalog was classified with the registries' full descriptions, and the catalog keeps only the first paragraph, so those blocks get somewhat different capabilities, and a few lose or gain a warning. `tests/test_rebuild.py` checks this. `build/catalog_to_csv.py` lists what else the recovered inventory approximates.
+Use this to change the build (taxonomy rules, scoring, license classes) and rebuild without fetching anything. With the build unchanged, the rebuild reproduces the published data byte for byte; `tests/test_rebuild.py` checks this. `build/catalog_to_csv.py` lists what the recovered inventory approximates (README lengths, and license texts the personal-data scrub removed).
 
 For fresh data, run the scripts in [harvest/](harvest/) (the command sequence is in [harvest/README.md](harvest/README.md)), then:
 

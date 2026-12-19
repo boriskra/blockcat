@@ -2,7 +2,7 @@
 
 Amazon Web Services clients.
 
-736 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
+734 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
 
 ## ruby (283)
 
@@ -64,7 +64,7 @@ Amazon Web Services clients.
 | `pkg:pypi/aws-cdk-lib` | 0.84 | Version 2 of the AWS Cloud Development Kit library |
 | `pkg:pypi/aws-cdk-cloud-assembly-schema` | 0.84 | Schema for the protocol between CDK framework and CDK CLI |
 
-## javascript (179)
+## javascript (177)
 
 | block | rank | summary |
 |---|---|---|

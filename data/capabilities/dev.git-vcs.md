@@ -2,9 +2,9 @@
 
 Git operations, hooks, diffs of repos.
 
-271 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
+270 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
 
-## javascript (172)
+## javascript (171)
 
 | block | rank | summary |
 |---|---|---|
@@ -98,6 +98,7 @@ Git operations, hooks, diffs of repos.
 | block | rank | summary |
 |---|---|---|
 | `pkg:gem/git` | 0.79 | The git gem provides an API that can be used to create, read, and manipulate Git repositories by wrapping syst |
+| `pkg:gem/colored2` | 0.78 | This is a heavily modified fork of http://github.com/defunkt/colored gem, with many sensible pull requests com |
 | `pkg:gem/rugged` | 0.69 | Rugged is a Ruby bindings to the libgit2 linkable C Git library. This is for testing and using the libgit2 lib |
 | `pkg:gem/http_parser.rb` | 0.55 | Ruby bindings to https://github.com/joyent/http-parser and https://github.com/http-parser/http-parser.java |
 | `pkg:gem/gitlab-styles` | 0.55 | GitLab style guides and shared style configs. |
@@ -105,7 +106,6 @@ Git operations, hooks, diffs of repos.
 | `pkg:gem/gitlab-markup` | 0.53 | This gem is used by GitLab to render any non Markdown markup |
 | `pkg:gem/gitlab_chronic_duration` | 0.52 | A simple Ruby natural language parser for elapsed time. (For example, 4 hours and 30 minutes, 6 minutes 4 seco |
 | `pkg:gem/gitlab-fog-azure-rm` | 0.52 | This is a stripped-down fork of fog-azure-rm that enables Azure Blob Storage to be used with CarrierWave and F |
-| `pkg:gem/declarative_policy` | 0.51 | This library provides an authorization framework with a declarative DSL |
 | `pkg:gem/gitlab-labkit` | 0.51 | Instrumentation for GitLab |
 | `pkg:gem/gitaly` | 0.51 | Auto-generated gRPC client for gitaly. To publish new versions see https://gitlab.com/gitlab-org/gitaly/-/blob |
 | `pkg:gem/github-markup` | 0.49 | This gem is used by GitHub to render any fancy markup such as Markdown, Textile, Org-Mode, etc. Fork it and ad |

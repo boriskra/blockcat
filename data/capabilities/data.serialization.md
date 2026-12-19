@@ -2,7 +2,7 @@
 
 Parse and write JSON, YAML, TOML, CSV, XML, MessagePack.
 
-1057 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
+1055 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
 
 ## javascript (583)
 
@@ -34,7 +34,7 @@ Parse and write JSON, YAML, TOML, CSV, XML, MessagePack.
 | `pkg:npm/w3c-xmlserializer` | 0.92 | A per-spec XML serializer implementation |
 | `pkg:npm/json-schema-typed` | 0.92 | JSON Schema TypeScript definitions with complete inline documentation. |
 
-## python (201)
+## python (200)
 
 | block | rank | summary |
 |---|---|---|
@@ -124,7 +124,7 @@ Parse and write JSON, YAML, TOML, CSV, XML, MessagePack.
 | `pkg:composer/ergebnis/json-pointer` | 0.66 | Provides an abstraction of a JSON pointer. |
 | `pkg:composer/open-telemetry/gen-otlp-protobuf` | 0.66 | PHP protobuf files for communication with OpenTelemetry OTLP collectors/servers. |
 
-## ruby (40)
+## ruby (39)
 
 | block | rank | summary |
 |---|---|---|
@@ -146,13 +146,13 @@ Parse and write JSON, YAML, TOML, CSV, XML, MessagePack.
 | `pkg:gem/multi_xml` | 0.78 | Provides swappable XML backends utilizing LibXML, Nokogiri, Ox, or REXML. |
 | `pkg:gem/roo` | 0.75 | Roo can access the contents of various spreadsheet files. It can handle * OpenOffice * Excelx * LibreOffice *  |
 | `pkg:gem/rubygems-update` | 0.74 | A package (also known as a library) contains a set of functionality that can be invoked by a Ruby program, suc |
-| `pkg:gem/jaro_winkler` | 0.73 | jaro_winkler is an implementation of Jaro-Winkler \ distance algorithm which is written in C extension and wil |
 | `pkg:gem/jbuilder` | 0.73 | Create JSON structures via a Builder-style DSL |
 | `pkg:gem/bson` | 0.73 | A fully featured BSON specification implementation in Ruby |
 | `pkg:gem/tomlrb` | 0.72 | Parses TOML 1.1 and 1.0 documents into Ruby Hashes. Pure Ruby, no runtime dependencies, checked against the of |
 | `pkg:gem/yajl-ruby` | 0.72 | Ruby C bindings to the excellent Yajl JSON stream-based parser library. |
 | `pkg:gem/nori` | 0.71 | XML to Hash translator |
 | `pkg:gem/json-jwt` | 0.69 | JSON Web Token and its family (JSON Web Signature, JSON Web Encryption and JSON Web Key) in Ruby |
+| `pkg:gem/rchardet` | 0.68 | Character encoding auto-detection in Ruby. As smart as your browser. Open source. |
 
 ## go (15)
 

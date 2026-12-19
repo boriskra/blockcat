@@ -2,7 +2,7 @@
 
 OpenTelemetry, metrics, tracing, APM, error reporting.
 
-580 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
+579 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
 
 ## javascript (299)
 
@@ -94,7 +94,7 @@ OpenTelemetry, metrics, tracing, APM, error reporting.
 | `pkg:cargo/tracing-appender` | 0.56 | Provides utilities for file appenders and making non-blocking writers. |
 | `pkg:cargo/tracing-core` | 0.56 | Core primitives for application-level tracing. |
 
-## ruby (49)
+## ruby (48)
 
 | block | rank | summary |
 |---|---|---|

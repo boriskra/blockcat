@@ -2,7 +2,7 @@
 
 Validate data against schemas or rules.
 
-626 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
+624 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
 
 ## javascript (418)
 
@@ -34,7 +34,7 @@ Validate data against schemas or rules.
 | `pkg:npm/zod-openapi` | 0.83 | Convert Zod Schemas to OpenAPI v3.x documentation |
 | `pkg:npm/%40sinclair/typebox` | 0.83 | Json Schema Type Builder with Static Type Resolution for TypeScript |
 
-## python (127)
+## python (126)
 
 | block | rank | summary |
 |---|---|---|
@@ -120,12 +120,11 @@ Validate data against schemas or rules.
 | `pkg:cargo/rmpv` | 0.32 | Decoding/Encoding MessagePack values without schema |
 | `pkg:cargo/yup-oauth2` | 0.32 | An oauth2 implementation, providing the 'device', 'service account' and 'installed' authorization flows |
 
-## ruby (12)
+## ruby (11)
 
 | block | rank | summary |
 |---|---|---|
 | `pkg:gem/activemodel` | 0.95 | A toolkit for building modeling frameworks like Active Record. Rich support for attributes, callbacks, validat |
-| `pkg:gem/domain_name` | 0.82 | This is a Domain Name manipulation library for Ruby. |
 | `pkg:gem/json-schema` | 0.78 | Ruby JSON Schema Validator |
 | `pkg:gem/dry-schema` | 0.74 | dry-schema provides a DSL for defining schemas with keys and rules that should be applied to values. It suppor |
 | `pkg:gem/sorbet-runtime` | 0.68 | Sorbet's runtime type checking component |

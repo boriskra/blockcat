@@ -2,9 +2,9 @@
 
 Build HTTP servers and web apps.
 
-1184 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
+1181 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
 
-## javascript (411)
+## javascript (410)
 
 | block | rank | summary |
 |---|---|---|
@@ -21,7 +21,6 @@ Build HTTP servers and web apps.
 | `pkg:npm/path-to-regexp` | 0.94 | Express style path to RegExp utility |
 | `pkg:npm/%40nestjs/platform-express` | 0.93 | Run NestJS on Express: the HTTP adapter with Express middleware, file uploads through Multer, static assets an |
 | `pkg:npm/%40tanstack/react-router` | 0.93 | Modern and scalable routing for React applications |
-| `pkg:npm/process-warning` | 0.92 | A small utility for creating warnings and emitting them. |
 | `pkg:npm/hono` | 0.92 | Web framework built on Web Standards |
 | `pkg:npm/%40opentelemetry/instrumentation-express` | 0.92 | OpenTelemetry instrumentation for `express` http web application framework |
 | `pkg:npm/%40nestjs/config` | 0.92 | Configuration for NestJS: load .env files and custom configuration, validate it at startup, and read it throug |
@@ -33,6 +32,7 @@ Build HTTP servers and web apps.
 | `pkg:npm/%40fastify/error` | 0.90 | A small utility, used by Fastify itself, for generating consistent error objects across your codebase and plug |
 | `pkg:npm/webpack-dev-middleware` | 0.90 | A development middleware for webpack |
 | `pkg:npm/fastify-plugin` | 0.90 | Plugin helper for Fastify |
+| `pkg:npm/expo-router` | 0.90 | Expo Router is a file-based router for React Native and web applications. |
 
 ## php (404)
 
@@ -94,7 +94,7 @@ Build HTTP servers and web apps.
 | `pkg:pypi/bottle` | 0.83 | Fast and simple WSGI-framework for small web-applications. |
 | `pkg:pypi/django-otp` | 0.82 | A pluggable framework for adding two-factor authentication to Django using one-time passwords. |
 
-## ruby (67)
+## ruby (65)
 
 | block | rank | summary |
 |---|---|---|

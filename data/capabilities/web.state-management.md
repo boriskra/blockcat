@@ -2,7 +2,7 @@
 
 Client state stores and data fetching caches.
 
-185 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
+184 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
 
 ## javascript (145)
 
@@ -73,12 +73,11 @@ Client state stores and data fetching caches.
 | `pkg:cargo/signal-hook-mio` | 0.45 | MIO support for signal-hook |
 | `pkg:cargo/signal-hook-tokio` | 0.24 | Tokio support for signal-hook |
 
-## ruby (6)
+## ruby (5)
 
 | block | rank | summary |
 |---|---|---|
 | `pkg:gem/carrierwave` | 0.78 | Upload files in your Ruby applications, map them to a range of ORMs, store them on different backends. |
-| `pkg:gem/http-cookie` | 0.76 | HTTP::Cookie is a Ruby library to handle HTTP Cookies based on RFC 6265. It has with security, standards compl |
 | `pkg:gem/redis-store` | 0.69 | Namespaced Rack::Session, Rack::Cache, I18n and cache Redis stores for Ruby web frameworks. |
 | `pkg:gem/activerecord-session_store` | 0.58 | An Action Dispatch session store backed by an Active Record class. |
 | `pkg:gem/flipper-active_support_cache_store` | 0.57 | ActiveSupport::Cache feature flag cache adapter for Flipper |

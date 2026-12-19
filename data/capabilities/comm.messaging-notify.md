@@ -2,9 +2,9 @@
 
 Slack, Discord, Telegram, SMS, push notifications.
 
-217 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
+216 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
 
-## javascript (139)
+## javascript (138)
 
 | block | rank | summary |
 |---|---|---|

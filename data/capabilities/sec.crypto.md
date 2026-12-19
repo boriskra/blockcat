@@ -2,7 +2,7 @@
 
 Encryption, signatures, hashes, TLS, random.
 
-442 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
+441 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
 
 ## javascript (199)
 
@@ -94,7 +94,7 @@ Encryption, signatures, hashes, TLS, random.
 | `pkg:pypi/rstr` | 0.75 | Generate random strings in Python |
 | `pkg:pypi/tink` | 0.75 | A multi-language, cross-platform library that provides cryptographic APIs that are secure, easy to use correct |
 
-## ruby (17)
+## ruby (16)
 
 | block | rank | summary |
 |---|---|---|
@@ -114,7 +114,6 @@ Encryption, signatures, hashes, TLS, random.
 | `pkg:gem/fastlane-sirp` | 0.51 | A Ruby implementation of the Secure Remote Password protocol (SRP-6a). SiRP is a cryptographically strong auth |
 | `pkg:gem/recursive-open-struct` | 0.50 | RecursiveOpenStruct is a subclass of OpenStruct. It differs from OpenStruct in that it allows nested hashes to |
 | `pkg:gem/awrence` | 0.44 | Have you ever needed to automatically convert Ruby-style snake_case to CamelCase or camelBack hash keys? |
-| `pkg:gem/ancestry` | 0.42 | Ancestry allows the records of a ActiveRecord model to be organized in a tree structure, using the materialize |
 
 ## php (15)
 

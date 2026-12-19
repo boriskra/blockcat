@@ -2,7 +2,7 @@
 
 General utility belts, collections, deep merge/clone.
 
-774 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
+772 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
 
 ## javascript (452)
 
@@ -34,7 +34,7 @@ General utility belts, collections, deep merge/clone.
 | `pkg:npm/uint8array-extras` | 0.89 | Useful utilities for working with Uint8Array (and Buffer) |
 | `pkg:npm/hastscript` | 0.89 | hast utility to create trees |
 
-## python (145)
+## python (144)
 
 | block | rank | summary |
 |---|---|---|
@@ -124,7 +124,7 @@ General utility belts, collections, deep merge/clone.
 | `pkg:composer/sebastian/type` | 0.77 | Collection of value objects that represent the types of the PHP type system |
 | `pkg:composer/guzzlehttp/uri-template` | 0.76 | A polyfill class for uri_template of PHP |
 
-## ruby (19)
+## ruby (18)
 
 | block | rank | summary |
 |---|---|---|
@@ -140,7 +140,6 @@ General utility belts, collections, deep merge/clone.
 | `pkg:gem/gems` | 0.55 | A client for the RubyGems.org API and compatible hosts, with immutable response objects, trusted publishing, a |
 | `pkg:gem/rqrcode` | 0.55 | rqrcode is a library for encoding QR Codes. The simple interface allows you to create QR Code data structures  |
 | `pkg:gem/recaptcha` | 0.54 | Helpers for the reCAPTCHA API |
-| `pkg:gem/ruby-next-core` | 0.54 | Ruby Next Core is a zero deps version of Ruby Next meant to be used as as dependency in your gems. |
 | `pkg:gem/clamp` | 0.53 | Clamp provides an object-model for command-line utilities. It handles parsing of command-line options, and gen |
 | `pkg:gem/holidays` | 0.52 | A collection of Ruby methods to deal with statutory and other holidays. You deserve a holiday! |
 | `pkg:gem/rb_sys` | 0.52 | Helpers for compiling Rust extensions for ruby |

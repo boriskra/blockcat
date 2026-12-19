@@ -2,7 +2,7 @@
 
 Microsoft Azure clients.
 
-224 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
+223 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
 
 ## python (121)
 
@@ -34,7 +34,7 @@ Microsoft Azure clients.
 | `pkg:pypi/azure-mgmt-cosmosdb` | 0.77 | Microsoft Azure Cosmosdb Management Client Library for Python |
 | `pkg:pypi/azure-mgmt-containerregistry` | 0.77 | Microsoft Azure Containerregistry Management Client Library for Python |
 
-## javascript (91)
+## javascript (90)
 
 | block | rank | summary |
 |---|---|---|
@@ -46,7 +46,6 @@ Microsoft Azure clients.
 | `pkg:npm/%40azure/storage-blob` | 0.89 | Microsoft Azure Storage SDK for JavaScript - Blob |
 | `pkg:npm/%40azure/msal-browser` | 0.88 | Microsoft Authentication Library for js |
 | `pkg:npm/%40ai-sdk/azure` | 0.86 | The **[Azure provider](https://ai-sdk.dev/providers/ai-sdk-providers/azure)** for the [AI SDK](https://ai-sdk. |
-| `pkg:npm/%40typespec/ts-http-runtime` | 0.86 | Isomorphic client library for making HTTP requests in node.js and browser. |
 | `pkg:npm/%40azure/keyvault-keys` | 0.85 | Isomorphic client library for Azure KeyVault's keys. |
 | `pkg:npm/applicationinsights` | 0.85 | Microsoft Application Insights module for Node.js |
 | `pkg:npm/%40azure/msal-common` | 0.85 | Microsoft Authentication Library for js |
@@ -63,6 +62,7 @@ Microsoft Azure clients.
 | `pkg:npm/%40azure/keyvault-common` | 0.77 | Common internal functionality for all of the Azure Key Vault clients in the Azure SDK for JavaScript |
 | `pkg:npm/%40azure/service-bus` | 0.77 | Azure Service Bus SDK for JavaScript |
 | `pkg:npm/%40azure/core-util` | 0.76 | Core library for shared utility methods |
+| `pkg:npm/%40azure/storage-queue` | 0.76 | Microsoft Azure Storage SDK for JavaScript - Queue |
 
 ## php (8)
 

@@ -2,9 +2,9 @@
 
 Package managers, monorepos, semver, release automation.
 
-575 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
+571 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
 
-## javascript (248)
+## javascript (246)
 
 | block | rank | summary |
 |---|---|---|
@@ -18,7 +18,6 @@ Package managers, monorepos, semver, release automation.
 | `pkg:npm/semantic-release` | 0.88 | Automated semver compliant package publishing |
 | `pkg:npm/bun` | 0.88 | Bun is a fast all-in-one JavaScript runtime. |
 | `pkg:npm/%40semantic-release/github` | 0.87 | semantic-release plugin to publish a GitHub release and comment on released Pull Requests/Issues |
-| `pkg:npm/pacote` | 0.87 | JavaScript package downloader |
 | `pkg:npm/%40storybook/builder-webpack5` | 0.87 | A Storybook builder to dev and build with Webpack |
 | `pkg:npm/verkit` | 0.87 | Fast, zero-dependency SemVer for ESM and TypeScript, with functional, tree-shakeable APIs. |
 | `pkg:npm/%40expo/package-manager` | 0.86 | A library for installing and finding packages in a project |
@@ -26,13 +25,14 @@ Package managers, monorepos, semver, release automation.
 | `pkg:npm/%40semantic-release/npm` | 0.85 | semantic-release plugin to publish a npm package |
 | `pkg:npm/%40pnpm/types` | 0.85 | Basic types used by pnpm |
 | `pkg:npm/lerna` | 0.85 | Lerna is a fast, modern build system for managing and publishing multiple JavaScript/TypeScript packages from  |
-| `pkg:npm/bin-links` | 0.83 | JavaScript package binary linker |
 | `pkg:npm/groq-js` | 0.82 | [![npm stat](https://img.shields.io/npm/dm/groq-js.svg?style=flat-square)](https://npm-stat.com/charts.html?pa |
 | `pkg:npm/vega-embed` | 0.82 | Publish Vega visualizations as embedded web components. |
 | `pkg:npm/npm-check-updates` | 0.82 | Find newer versions of dependencies than what your package.json allows |
 | `pkg:npm/preferred-pm` | 0.82 | Detects what package manager was used for installation |
 | `pkg:npm/%40lexical/internal` | 0.81 | Internal Lexical utilities shared across packages. Do not import directly; no semver guarantees apply to its A |
 | `pkg:npm/npm-run-all2` | 0.81 | A CLI tool to run multiple npm-scripts in parallel or sequential. (Maintenance fork) |
+| `pkg:npm/release-it` | 0.81 | Generic CLI tool to automate versioning and package publishing-related tasks. |
+| `pkg:npm/%40conventional-changelog/git-client` | 0.81 | Simple git client for conventional changelog packages. |
 
 ## mcp (136)
 
@@ -154,20 +154,18 @@ Package managers, monorepos, semver, release automation.
 | `pkg:cargo/cargo-config2` | 0.42 | Load and resolve Cargo configuration. |
 | `pkg:cargo/clap-cargo` | 0.42 | Re-usable CLI flags for `cargo` plugins |
 
-## ruby (19)
+## ruby (17)
 
 | block | rank | summary |
 |---|---|---|
 | `pkg:gem/bundler` | 0.84 | Bundler manages an application's dependencies through its entire life, across many machines, systematically an |
 | `pkg:gem/typhoeus` | 0.82 | Like a modern code version of the mythical beast with 100 serpent heads, Typhoeus runs HTTP requests in parall |
 | `pkg:gem/version_gem` | 0.80 | 🔖 Versions are good. Versions are cool. Versions will win. |
+| `pkg:gem/rake` | 0.79 | Rake is a Make-like program implemented in Ruby. Tasks and dependencies are specified in standard Ruby syntax. |
 | `pkg:gem/sqlite3` | 0.76 | Ruby library to interface with the SQLite3 database engine (http://www.sqlite.org). Precompiled binaries are a |
 | `pkg:gem/xcodeproj` | 0.75 | Xcodeproj lets you create and modify Xcode projects from Ruby. Script boring management tasks or build Xcode-f |
-| `pkg:gem/rubygems-update` | 0.74 | A package (also known as a library) contains a set of functionality that can be invoked by a Ruby program, suc |
 | `pkg:gem/jaro_winkler` | 0.73 | jaro_winkler is an implementation of Jaro-Winkler \ distance algorithm which is written in C extension and wil |
 | `pkg:gem/google-apis-playcustomapp_v1` | 0.73 | This is the simple REST client for Google Play Custom App Publishing API V1. Simple REST clients are Ruby clie |
-| `pkg:gem/cocoapods` | 0.70 | CocoaPods manages library dependencies for your Xcode project. |
-| `pkg:gem/net-ldap` | 0.69 | Net::LDAP for Ruby (also called net-ldap) implements client access for the Lightweight Directory Access Protoc |
 | `pkg:gem/bunny` | 0.66 | Easy to use, feature complete Ruby client for RabbitMQ 3.9 and later versions. |
 | `pkg:gem/aws-sdk-workspaces` | 0.62 | Official AWS Ruby gem for Amazon WorkSpaces. This gem is part of the AWS SDK for Ruby. |
 | `pkg:gem/gems` | 0.55 | A client for the RubyGems.org API and compatible hosts, with immutable response objects, trusted publishing, a |

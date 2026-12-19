@@ -2,7 +2,7 @@
 
 Maps, coordinates, GIS, geocoding.
 
-214 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
+213 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
 
 ## javascript (108)
 
@@ -34,7 +34,7 @@ Maps, coordinates, GIS, geocoding.
 | `pkg:npm/%40csstools/postcss-gamut-mapping` | 0.75 | Gamut map css colors to fit display specific gamuts |
 | `pkg:npm/flatbush` | 0.75 | Fast static spatial index for 2D points and rectangles |
 
-## python (68)
+## python (67)
 
 | block | rank | summary |
 |---|---|---|

@@ -10,7 +10,9 @@ rebuild without running a new harvest:
     python3 build/catalog_to_csv.py
     python3 build/build_catalog.py building_blocks_public.csv --out data --public
 
-What does not survive the round trip:
+With the build unchanged, the second command reproduces the published data byte for byte.
+
+What the recovered inventory approximates:
 - descriptions are the catalog's scrubbed first paragraph, not the registry's full text;
 - license texts that the personal-data scrub dropped come back as a placeholder;
 - `readme_len` was never stored. Where a block's hygiene score shows the build had one, it is

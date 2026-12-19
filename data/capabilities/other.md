@@ -2,9 +2,9 @@
 
 Blocks the rule-based classifier could not place.
 
-2176 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
+2184 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
 
-## python (1220)
+## python (1221)
 
 | block | rank | summary |
 |---|---|---|
@@ -34,7 +34,7 @@ Blocks the rule-based classifier could not place.
 | `pkg:pypi/fastmcp-slim` | 0.91 | The dependency-slim FastMCP package. |
 | `pkg:pypi/dbt-adapters` | 0.90 | The set of adapter protocols and base functionality that supports integration with dbt-core |
 
-## javascript (368)
+## javascript (370)
 
 | block | rank | summary |
 |---|---|---|
@@ -45,6 +45,7 @@ Blocks the rule-based classifier could not place.
 | `pkg:npm/node-releases` | 0.93 | Node.js releases data |
 | `pkg:npm/etag` | 0.93 | Create simple HTTP ETags |
 | `pkg:npm/vary` | 0.92 | Manipulate the HTTP Vary header |
+| `pkg:npm/node-abi` | 0.92 | Get the Node ABI for a given target and runtime, and vice versa. |
 | `pkg:npm/methods` | 0.91 | HTTP methods that node supports |
 | `pkg:npm/xstate` | 0.91 | Finite State Machines and Statecharts for the Modern Web. |
 | `pkg:npm/three` | 0.91 | JavaScript 3D library |
@@ -62,9 +63,8 @@ Blocks the rule-based classifier could not place.
 | `pkg:npm/negotiator` | 0.85 | HTTP content negotiation |
 | `pkg:npm/%40solana/web3.js` | 0.84 | Solana Javascript API |
 | `pkg:npm/merge-anything` | 0.84 | Merge objects & other types recursively. A simple & small integration. |
-| `pkg:npm/int64-buffer` | 0.84 | 64bit Long Integer on Buffer/Array/ArrayBuffer in Pure JavaScript |
 
-## rust (325)
+## rust (327)
 
 | block | rank | summary |
 |---|---|---|
@@ -78,6 +78,7 @@ Blocks the rule-based classifier could not place.
 | `pkg:cargo/bytes` | 0.84 | Types and traits for working with bytes |
 | `pkg:cargo/byteorder` | 0.84 | Library for reading/writing numbers in big-endian and little-endian. |
 | `pkg:cargo/mio` | 0.83 | Lightweight non-blocking I/O. |
+| `pkg:cargo/ipnet` | 0.83 | Provides types and useful methods for working with IPv4 and IPv6 network addresses, commonly called IP prefixe |
 | `pkg:cargo/r-efi` | 0.83 | UEFI Reference Specification Protocol Constants and Definitions |
 | `pkg:cargo/redox_syscall` | 0.83 | A Rust library to access raw Redox system calls |
 | `pkg:cargo/arrayvec` | 0.82 | A vector with fixed capacity, backed by an array (it can be stored on the stack too). Implements fixed capacit |
@@ -92,7 +93,6 @@ Blocks the rule-based classifier could not place.
 | `pkg:cargo/writeable` | 0.78 | A more efficient alternative to fmt::Display |
 | `pkg:cargo/quinn` | 0.78 | Versatile QUIC transport protocol implementation |
 | `pkg:cargo/ordered-float` | 0.77 | Wrappers for total ordering on floats |
-| `pkg:cargo/target-lexicon` | 0.77 | LLVM target triple types |
 
 ## php (177)
 
@@ -124,7 +124,7 @@ Blocks the rule-based classifier could not place.
 | `pkg:composer/illuminate/macroable` | 0.73 | The Illuminate Macroable package. |
 | `pkg:composer/drupal/core` | 0.73 | Drupal is an open source content management platform powering millions of websites and applications. |
 
-## ruby (77)
+## ruby (80)
 
 | block | rank | summary |
 |---|---|---|
@@ -135,6 +135,7 @@ Blocks the rule-based classifier could not place.
 | `pkg:gem/jmespath` | 0.82 | Implements JMESPath for Ruby |
 | `pkg:gem/net-scp` | 0.82 | A pure Ruby implementation of the SCP client protocol |
 | `pkg:gem/kaminari-core` | 0.82 | kaminari-core includes pagination logic independent from ORMs and view libraries |
+| `pkg:gem/domain_name` | 0.82 | This is a Domain Name manipulation library for Ruby. |
 | `pkg:gem/yard` | 0.81 | YARD is a documentation generation tool for the Ruby programming language. It enables the user to generate con |
 | `pkg:gem/bullet` | 0.80 | help to kill N+1 queries and unused eager loading. |
 | `pkg:gem/ethon` | 0.80 | Very lightweight libcurl wrapper. |
@@ -152,7 +153,6 @@ Blocks the rule-based classifier could not place.
 | `pkg:gem/tins` | 0.74 | All the stuff that isn't good/big enough for a real library. |
 | `pkg:gem/state_machines` | 0.74 | Adds support for creating state machines for attributes on any Ruby class |
 | `pkg:gem/http-accept` | 0.74 | Parse Accept and Accept-Language HTTP headers. |
-| `pkg:gem/cucumber` | 0.73 | Behaviour Driven Development with elegance and joy |
 
 ## go (6)
 

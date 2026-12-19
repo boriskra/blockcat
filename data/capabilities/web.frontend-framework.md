@@ -2,9 +2,9 @@
 
 UI frameworks and SSR/SSG meta-frameworks.
 
-2372 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
+2371 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
 
-## javascript (2338)
+## javascript (2337)
 
 | block | rank | summary |
 |---|---|---|
@@ -15,7 +15,6 @@ UI frameworks and SSR/SSG meta-frameworks.
 | `pkg:npm/react-router-dom` | 0.97 | Declarative routing for React web applications |
 | `pkg:npm/zustand` | 0.97 | 🐻 Bear necessities for state management in React |
 | `pkg:npm/preact` | 0.97 | Fast 4kb React-compatible Virtual DOM library. |
-| `pkg:npm/%40hookform/resolvers` | 0.97 | React Hook Form validation resolvers: Yup, Joi, Superstruct, Zod, Vest, Class Validator, io-ts, Nope, computed |
 | `pkg:npm/%40reduxjs/toolkit` | 0.97 | The official, opinionated, batteries-included toolset for efficient Redux development |
 | `pkg:npm/%40tanstack/react-virtual` | 0.96 | Headless UI for virtualizing scrollable elements in React |
 | `pkg:npm/%40tanstack/react-table` | 0.96 | Headless UI for building powerful tables & datagrids for React. |
@@ -33,6 +32,7 @@ UI frameworks and SSR/SSG meta-frameworks.
 | `pkg:npm/react-dom` | 0.94 | React package for working with the DOM. |
 | `pkg:npm/hast-util-to-jsx-runtime` | 0.94 | hast utility to transform to preact, react, solid, svelte, vue, etc |
 | `pkg:npm/react-error-boundary` | 0.94 | Simple reusable React error boundary component |
+| `pkg:npm/react-is` | 0.94 | Brand checking of React Elements. |
 
 ## python (20)
 

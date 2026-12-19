@@ -2,7 +2,7 @@
 
 Filesystem helpers, globbing, file watching, temp files.
 
-793 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
+789 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
 
 ## javascript (407)
 
@@ -64,7 +64,7 @@ Filesystem helpers, globbing, file watching, temp files.
 | `pkg:pypi/junitparser` | 0.87 | Manipulates JUnit/xUnit Result XML files |
 | `pkg:pypi/smart-open` | 0.87 | Utils for streaming large files (S3, HDFS, GCS, SFTP, Azure Blob Storage, gzip, bz2, zst...) |
 
-## rust (75)
+## rust (73)
 
 | block | rank | summary |
 |---|---|---|
@@ -124,7 +124,7 @@ Filesystem helpers, globbing, file watching, temp files.
 | `pkg:composer/setasign/fpdf` | 0.67 | FPDF is a PHP class which allows to generate PDF files with pure PHP. F from FPDF stands for Free: you may use |
 | `pkg:composer/league/flysystem-ftp` | 0.65 | FTP filesystem adapter for Flysystem. |
 
-## ruby (35)
+## ruby (33)
 
 | block | rank | summary |
 |---|---|---|
@@ -134,7 +134,6 @@ Filesystem helpers, globbing, file watching, temp files.
 | `pkg:gem/listen` | 0.87 | The Listen gem listens to file modifications and notifies you about the changes. Works everywhere! |
 | `pkg:gem/globalid` | 0.86 | URIs for your models makes it easy to pass references around. |
 | `pkg:gem/retriable` | 0.80 | Retriable is a simple DSL to retry failed code blocks with randomized exponential backoff. This is especially  |
-| `pkg:gem/rake` | 0.79 | Rake is a Make-like program implemented in Ruby. Tasks and dependencies are specified in standard Ruby syntax. |
 | `pkg:gem/bindata` | 0.77 | BinData is a declarative way to read and write binary file formats. |
 | `pkg:gem/marcel` | 0.77 | Simple mime type detection using magic numbers, filenames, and extensions |
 | `pkg:gem/guard` | 0.76 | Guard is a command line tool to easily handle events on file system modifications. |
@@ -143,9 +142,8 @@ Filesystem helpers, globbing, file watching, temp files.
 | `pkg:gem/xcodeproj` | 0.75 | Xcodeproj lets you create and modify Xcode projects from Ruby. Script boring management tasks or build Xcode-f |
 | `pkg:gem/roo` | 0.75 | Roo can access the contents of various spreadsheet files. It can handle * OpenOffice * Excelx * LibreOffice *  |
 | `pkg:gem/mime-types-data` | 0.74 | `mime-types-data` provides a registry for information about MIME media type definitions. It can be used with t |
-| `pkg:gem/cocoapods` | 0.70 | CocoaPods manages library dependencies for your Xcode project. |
+| `pkg:gem/rubygems-update` | 0.74 | A package (also known as a library) contains a set of functionality that can be invoked by a Ruby program, suc |
 | `pkg:gem/net-ldap` | 0.69 | Net::LDAP for Ruby (also called net-ldap) implements client access for the Lightweight Directory Access Protoc |
-| `pkg:gem/ruby-prof` | 0.67 | ruby-prof is a fast code profiler for Ruby. It is a C extension and therefore is many times faster than the st |
 | `pkg:gem/debase-ruby_core_source` | 0.64 | Provide Ruby core source files for C extensions that need them. |
 | `pkg:gem/gon` | 0.63 | If you need to send some data to your js files and you don't want to do this with long way trough views and pa |
 | `pkg:gem/phonelib` | 0.63 | Google libphonenumber library was taken as a basis for this gem. Gem uses its data file for validations and nu |
@@ -153,6 +151,8 @@ Filesystem helpers, globbing, file watching, temp files.
 | `pkg:gem/aws-sdk-globalaccelerator` | 0.61 | Official AWS Ruby gem for AWS Global Accelerator. This gem is part of the AWS SDK for Ruby. |
 | `pkg:gem/datadog-ruby_core_source` | 0.59 | Provide Ruby core source files for C extensions that need them. |
 | `pkg:gem/licensee` | 0.59 | Licensee automates the process of reading LICENSE files and compares their contents to known licenses using a  |
+| `pkg:gem/fpm` | 0.58 | Convert directories, rpms, python eggs, rubygems, and more to rpms, debs, solaris packages and more. Win at pa |
+| `pkg:gem/pstore` | 0.56 | Transactional File Storage for Ruby Objects |
 
 ## mcp (6)
 

@@ -52,8 +52,8 @@ WebSocket, SSE, realtime messaging.
 | `pkg:pypi/wslink` | 0.69 | Python/JavaScript library for communicating over WebSocket |
 | `pkg:pypi/flask-socketio` | 0.69 | Socket.IO integration for Flask applications |
 | `pkg:pypi/daphne` | 0.68 | Django ASGI (HTTP/WebSocket) server |
-| `pkg:pypi/aiohttp-sse` | 0.66 | Server-sent events support for aiohttp. |
 | `pkg:pypi/jupyter-lsp` | 0.66 | Multi-Language Server WebSocket proxy for Jupyter Notebook/Lab server |
+| `pkg:pypi/aiohttp-sse` | 0.64 | Server-sent events support for aiohttp. |
 | `pkg:pypi/gtfs-realtime-bindings` | 0.62 | Python classes generated from the GTFS-realtime protocol buffer specification. |
 | `pkg:pypi/funasr` | 0.61 | OpenAI-compatible speech recognition toolkit with WebSocket streaming, vLLM acceleration, and llama.cpp/GGUF e |
 | `pkg:pypi/pycrdt-websocket` | 0.61 | WebSocket connector for pycrdt |

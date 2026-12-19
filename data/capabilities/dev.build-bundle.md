@@ -2,9 +2,9 @@
 
 Bundlers, transpilers, compilers, build tools.
 
-933 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
+928 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
 
-## javascript (637)
+## javascript (636)
 
 | block | rank | summary |
 |---|---|---|
@@ -29,10 +29,10 @@ Bundlers, transpilers, compilers, build tools.
 | `pkg:npm/%40rollup/plugin-babel` | 0.92 | Seamless integration between Rollup and Babel. |
 | `pkg:npm/%40vitejs/plugin-vue` | 0.92 | The official plugin for Vue SFC support in Vite. |
 | `pkg:npm/miniflare` | 0.92 | Fun, full-featured, fully-local simulator for Cloudflare Workers |
-| `pkg:npm/schema-utils` | 0.92 | webpack Validation Utils |
 | `pkg:npm/%40babel/helper-compilation-targets` | 0.92 | Helper functions on Babel compilation targets |
 | `pkg:npm/%40babel/compat-data` | 0.92 | The compat-data to determine required Babel plugins |
 | `pkg:npm/%40babel/preset-typescript` | 0.92 | Babel preset for TypeScript. |
+| `pkg:npm/solid-js` | 0.92 | Reactive JavaScript library for building user interfaces. Compiles JSX to real DOM with fine-grained signal-ba |
 
 ## python (108)
 
@@ -64,14 +64,13 @@ Bundlers, transpilers, compilers, build tools.
 | `pkg:pypi/pdm-backend` | 0.79 | The build backend used by PDM that supports latest packaging standards |
 | `pkg:pypi/tox-uv` | 0.79 | Integration of uv with tox (meta package with bundled uv). |
 
-## rust (93)
+## rust (92)
 
 | block | rank | summary |
 |---|---|---|
 | `pkg:cargo/cc` | 0.88 | A build-time dependency for Cargo build scripts to assist in invoking the native C compiler to compile native  |
 | `pkg:cargo/zeroize` | 0.85 | Securely clear secrets from memory with a simple trait built on stable Rust primitives which guarantee memory  |
 | `pkg:cargo/sync_wrapper` | 0.84 | A tool for enlisting the compiler's help in proving the absence of concurrency |
-| `pkg:cargo/ipnet` | 0.83 | Provides types and useful methods for working with IPv4 and IPv6 network addresses, commonly called IP prefixe |
 | `pkg:cargo/inout` | 0.80 | Custom reference types for code generic over in-place and buffer-to-buffer modes of operation. |
 | `pkg:cargo/wit-bindgen` | 0.80 | Rust bindings generator and runtime support for WIT and the component model. Used when compiling Rust programs |
 | `pkg:cargo/cmake` | 0.80 | A build dependency for running `cmake` to build a native library |
@@ -93,6 +92,7 @@ Bundlers, transpilers, compilers, build tools.
 | `pkg:cargo/embed-resource` | 0.65 | A Cargo library to handle compilation and inclusion of Windows resources in the most resilient fashion imagina |
 | `pkg:cargo/rust-embed` | 0.65 | Rust Custom Derive Macro which loads files into the rust binary at compile time during release and loads the f |
 | `pkg:cargo/rust-embed-impl` | 0.65 | Rust Custom Derive Macro which loads files into the rust binary at compile time during release and loads the f |
+| `pkg:cargo/trybuild` | 0.65 | Test harness for ui tests of compiler diagnostics |
 
 ## php (72)
 
@@ -124,7 +124,7 @@ Bundlers, transpilers, compilers, build tools.
 | `pkg:composer/vich/uploader-bundle` | 0.64 | Ease file uploads attached to entities |
 | `pkg:composer/symfony/mcp-bundle` | 0.63 | Symfony integration bundle for Model Context Protocol (via official mcp/sdk) |
 
-## ruby (15)
+## ruby (12)
 
 | block | rank | summary |
 |---|---|---|
@@ -134,12 +134,9 @@ Bundlers, transpilers, compilers, build tools.
 | `pkg:gem/gpgme` | 0.63 | Ruby-GPGME is a Ruby language binding of GPGME (GnuPG Made Easy). GnuPG Made Easy (GPGME) is a library designe |
 | `pkg:gem/terser` | 0.63 | Terser minifies JavaScript files by wrapping TerserJS to be accessible in Ruby |
 | `pkg:gem/vite_ruby` | 0.58 | Use Vite in Ruby and bring joy to your JavaScript experience |
-| `pkg:gem/net-http-persistent` | 0.57 | Manages persistent connections using Net::HTTP including a thread pool for connecting to multiple hosts. |
 | `pkg:gem/google-apis-generator` | 0.56 | Code generator for legacy Google REST clients |
-| `pkg:gem/rollbar` | 0.55 | Track and debug errors in your Ruby applications with ease using Rollbar. With this gem, you can easily monito |
 | `pkg:gem/pkg-config` | 0.55 | pkg-config can be used in your extconf.rb to properly detect need libraries for compiling Ruby native extensio |
 | `pkg:gem/vite_rails` | 0.55 | Use Vite in Rails and bring joy to your JavaScript experience |
-| `pkg:gem/ruby-next-core` | 0.54 | Ruby Next Core is a zero deps version of Ruby Next meant to be used as as dependency in your gems. |
 | `pkg:gem/rake-compiler` | 0.53 | Provide a standard and simplified way to build and package Ruby extensions (C, Java) using Rake as glue. |
 | `pkg:gem/rb_sys` | 0.52 | Helpers for compiling Rust extensions for ruby |
 | `pkg:gem/batch-loader` | 0.37 | Powerful tool to avoid N+1 DB or HTTP queries |

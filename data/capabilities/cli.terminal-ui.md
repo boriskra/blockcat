@@ -2,7 +2,7 @@
 
 Colors, spinners, progress bars, prompts, TUIs.
 
-613 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
+612 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
 
 ## javascript (409)
 
@@ -124,7 +124,7 @@ Colors, spinners, progress bars, prompts, TUIs.
 | `pkg:composer/league/color-extractor` | 0.45 | Extract colors from an image as a human would do. |
 | `pkg:composer/clue/stdio-react` | 0.44 | Async, event-driven console input & output (STDIN, STDOUT) for truly interactive CLI applications, built on to |
 
-## ruby (23)
+## ruby (22)
 
 | block | rank | summary |
 |---|---|---|
@@ -135,7 +135,6 @@ Colors, spinners, progress bars, prompts, TUIs.
 | `pkg:gem/uniform_notifier` | 0.80 | uniform_notifier gives you the ability to send notification through rails logger, customized logger, javascrip |
 | `pkg:gem/io-console` | 0.80 | add console capabilities to IO instances. |
 | `pkg:gem/irb` | 0.80 | Interactive Ruby command-line tool for REPL (Read Eval Print Loop). |
-| `pkg:gem/colored2` | 0.78 | This is a heavily modified fork of http://github.com/defunkt/colored gem, with many sensible pull requests com |
 | `pkg:gem/spring` | 0.78 | Preloads your application so things like console, rake and tests run faster |
 | `pkg:gem/prettyprint` | 0.76 | Implements a pretty printing algorithm for readable structure. |
 | `pkg:gem/terminal-notifier` | 0.75 | terminal-notifier is a command-line tool to send macOS User Notifications. This gem wraps the tool and ships t |

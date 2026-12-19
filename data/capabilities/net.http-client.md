@@ -2,7 +2,7 @@
 
 Make HTTP requests to other services.
 
-190 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
+189 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
 
 ## javascript (70)
 
@@ -61,10 +61,10 @@ Make HTTP requests to other services.
 | `pkg:pypi/aioresponses` | 0.70 | Mock out requests made by ClientSession from aiohttp package |
 | `pkg:pypi/respx` | 0.69 | A utility for mocking out the Python HTTPX and HTTP Core libraries. |
 | `pkg:pypi/aiohttp-client-cache` | 0.67 | Persistent cache for aiohttp requests |
-| `pkg:pypi/aiohttp-sse` | 0.66 | Server-sent events support for aiohttp. |
 | `pkg:pypi/pytest-aiohttp` | 0.64 | Pytest plugin for aiohttp support |
+| `pkg:pypi/aiohttp-sse` | 0.64 | Server-sent events support for aiohttp. |
 
-## ruby (28)
+## ruby (27)
 
 | block | rank | summary |
 |---|---|---|
@@ -82,7 +82,6 @@ Make HTTP requests to other services.
 | `pkg:gem/faraday-http-cache` | 0.70 | Middleware to handle HTTP caching |
 | `pkg:gem/faraday-multipart` | 0.60 | Perform multipart-post requests using Faraday. |
 | `pkg:gem/faraday-retry` | 0.60 | Catches exceptions and retries each request a limited number of times. |
-| `pkg:gem/net-http-persistent` | 0.57 | Manages persistent connections using Net::HTTP including a thread pool for connecting to multiple hosts. |
 | `pkg:gem/opentelemetry-instrumentation-http_client` | 0.57 | HttpClient instrumentation for the OpenTelemetry framework |
 | `pkg:gem/down` | 0.57 | Robust streaming downloads using Net::HTTP, http.rb or HTTPX. |
 | `pkg:gem/google-apis-discovery_v1` | 0.54 | This is the simple REST client for API Discovery Service V1. Simple REST clients are Ruby client libraries tha |
@@ -93,6 +92,7 @@ Make HTTP requests to other services.
 | `pkg:gem/faraday-follow_redirects` | 0.50 | Faraday 1.x and 2.x compatible extraction of FaradayMiddleware::FollowRedirects. |
 | `pkg:gem/google-apis-sqladmin_v1beta4` | 0.50 | This is the simple REST client for Cloud SQL Admin API V1beta4. Simple REST clients are Ruby client libraries  |
 | `pkg:gem/google-apis-sheets_v4` | 0.49 | This is the simple REST client for Google Sheets API V4. Simple REST clients are Ruby client libraries that pr |
+| `pkg:gem/google-apis-drive_v3` | 0.46 | This is the simple REST client for Google Drive API V3. Simple REST clients are Ruby client libraries that pro |
 
 ## rust (20)
 

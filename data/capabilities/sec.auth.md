@@ -2,7 +2,7 @@
 
 Login, OAuth/OIDC, JWT, sessions, permissions.
 
-554 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
+547 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
 
 ## javascript (332)
 
@@ -94,7 +94,7 @@ Login, OAuth/OIDC, JWT, sessions, permissions.
 | `pkg:composer/scheb/2fa-totp` | 0.59 | Extends scheb/2fa-bundle with two-factor authentication using TOTP |
 | `pkg:composer/socialiteproviders/apple` | 0.58 | Apple OAuth2 Provider for Laravel Socialite |
 
-## ruby (41)
+## ruby (34)
 
 | block | rank | summary |
 |---|---|---|
@@ -106,9 +106,7 @@ Login, OAuth/OIDC, JWT, sessions, permissions.
 | `pkg:gem/rotp` | 0.79 | Works for both HOTP and TOTP, and includes QR Code provisioning |
 | `pkg:gem/colored2` | 0.78 | This is a heavily modified fork of http://github.com/defunkt/colored gem, with many sensible pull requests com |
 | `pkg:gem/omniauth-oauth2` | 0.78 | An abstract OAuth2 strategy for OmniAuth. |
-| `pkg:gem/google-apis-iamcredentials_v1` | 0.77 | This is the simple REST client for IAM Service Account Credentials API V1. Simple REST clients are Ruby client |
 | `pkg:gem/oauth` | 0.77 | 🔑 A Ruby wrapper for the original OAuth 1.0 / 1.0a spec. |
-| `pkg:gem/google-apis-androidpublisher_v3` | 0.75 | This is the simple REST client for Google Play Android Developer API V3. Simple REST clients are Ruby client l |
 | `pkg:gem/devise` | 0.75 | Flexible authentication solution for Rails with Warden |
 | `pkg:gem/doorkeeper` | 0.75 | Doorkeeper is an OAuth 2 provider for Rails and Grape. |
 | `pkg:gem/omniauth-google-oauth2` | 0.74 | A Google OAuth2 strategy for OmniAuth. This allows you to login to Google with your ruby app. |
@@ -123,6 +121,8 @@ Login, OAuth/OIDC, JWT, sessions, permissions.
 | `pkg:gem/devise_invitable` | 0.56 | It adds support for send invitations by email (it requires to be authenticated) and accept the invitation by s |
 | `pkg:gem/doorkeeper-openid_connect` | 0.56 | OpenID Connect extension for Doorkeeper. |
 | `pkg:gem/omniauth-facebook` | 0.56 | Facebook OAuth2 Strategy for OmniAuth |
+| `pkg:gem/webauthn` | 0.56 | WebAuthn ruby server library ― Make your application a W3C Web Authentication conformant Relying Party and all |
+| `pkg:gem/openid_connect` | 0.55 | OpenID Connect Server & Client Library |
 
 ## rust (25)
 

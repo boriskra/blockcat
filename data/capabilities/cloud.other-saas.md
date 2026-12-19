@@ -2,9 +2,9 @@
 
 Clients for other hosted services.
 
-1250 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
+1252 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
 
-## javascript (516)
+## javascript (517)
 
 | block | rank | summary |
 |---|---|---|
@@ -94,7 +94,7 @@ Clients for other hosted services.
 | `pkg:gem/aws-sdk-elasticloadbalancing` | 0.71 | Official AWS Ruby gem for Elastic Load Balancing. This gem is part of the AWS SDK for Ruby. |
 | `pkg:gem/aws-sdk-cloudfront` | 0.71 | Official AWS Ruby gem for Amazon CloudFront (CloudFront). This gem is part of the AWS SDK for Ruby. |
 
-## php (34)
+## php (35)
 
 | block | rank | summary |
 |---|---|---|
@@ -106,6 +106,7 @@ Clients for other hosted services.
 | `pkg:composer/open-telemetry/sdk` | 0.71 | SDK for OpenTelemetry PHP. |
 | `pkg:composer/mcp/sdk` | 0.70 | Model Context Protocol SDK for Client and Server applications in PHP |
 | `pkg:composer/league/oauth1-client` | 0.70 | OAuth 1.0 Client Library |
+| `pkg:composer/mollie/mollie-api-php` | 0.68 | Mollie API client library for PHP. Mollie is a European Payment Service provider and offers international paym |
 | `pkg:composer/quickbooks/v3-php-sdk` | 0.64 | The Official PHP SDK for QuickBooks Online Accounting API |
 | `pkg:composer/apimatic/core` | 0.59 | Core logic and the utilities for the Apimatic's PHP SDK |
 | `pkg:composer/adyen/php-api-library` | 0.57 | A PHP client library for accessing Adyen APIs |
@@ -122,7 +123,6 @@ Clients for other hosted services.
 | `pkg:composer/chargebee/chargebee-php` | 0.49 | ChargeBee API client implementation for PHP |
 | `pkg:composer/growthbook/growthbook` | 0.49 | PHP SDK for GrowthBook, the feature flagging and A/B testing platform |
 | `pkg:composer/razorpay/razorpay` | 0.48 | Razorpay PHP Client Library |
-| `pkg:composer/pubnub/pubnub` | 0.47 | PubNub SDK for PHP. Publish/subscribe messaging over HTTP long-poll with server-assigned message ordering, cha |
 
 ## rust (14)
 
