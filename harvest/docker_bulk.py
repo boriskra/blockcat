@@ -48,4 +48,4 @@ def detail(it):
 with cf.ThreadPoolExecutor(6) as ex:
     out = list(ex.map(detail, list(seen.values())))
 write_jsonl(RAW + '/docker.jsonl', out)
-print('docker', len(out))
+finish('Docker Hub', len(out))

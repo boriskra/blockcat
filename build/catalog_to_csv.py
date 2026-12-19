@@ -15,15 +15,14 @@ With the build unchanged, the second command reproduces the published data byte 
 What the recovered inventory approximates:
 - descriptions are the catalog's scrubbed first paragraph, not the registry's full text;
 - license texts that the personal-data scrub dropped come back as a placeholder;
-- `readme_len` was never stored. Where a block's hygiene score shows the build had one, it is
-  written back as 2000 (the build's "substantial README" threshold was met) or 1000 (it was not).
-  These two values are stand-ins, not measurements.
+- README lengths come back as 2000 or 1000 characters, stand-ins for the catalog's `evidence.readme`
+  ("substantial" or "brief"): the catalog keeps which side of the build's threshold a README was on.
 """
 import argparse, csv, gzip, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from build_catalog import spdx  # noqa: E402
+from build_catalog import README_SUBSTANTIAL, spdx  # noqa: E402
 
 COLS = ["ecosystem", "name", "description", "keywords", "registry_url", "repo", "docs", "license", "use_metric", "use_value",
         "use_metric_2", "use_value_2", "version", "latest_release", "days_since_release", "releases_12m", "first_release",
@@ -34,28 +33,14 @@ LICENSE_PLACEHOLDER = {"unrecognized": "[license text left out of the catalog: i
                        "not-open-or-custom": "[custom license text left out of the catalog: it was not a short license name]"}
 # the order the survey wrote its rows in: by ecosystem, most used first
 ECO_ORDER = ["npm", "PyPI", "crates.io", "Go", "Docker Hub", "Packagist", "RubyGems", "MCP registry", "Public API list"]
-README_LONG, README_SHORT = 2000, 1000
+# `readme_len` stand-ins: the catalog keeps which side of the build's threshold a README was on, not its length
+README_LEN = {"substantial": README_SUBSTANTIAL, "brief": README_SUBSTANTIAL // 2}
 
 
 def _n(v):
     if v is None:
         return ""
     return int(v) if isinstance(v, float) and v.is_integer() else v
-
-
-def readme_len(m):
-    """Invert the build's hygiene mean: four fixed parts, plus a README part when one was known."""
-    mt = m["maintenance"]
-    want = m["evidence"]["subscores"]["hygiene"]
-    base = [1.0 if mt.get("repository") else 0.0, 1.0 if mt.get("docs") else 0.0, 1.0 if m.get("license") else 0.0]
-    for desc in (1.0 if len(m.get("summary") or "") >= 40 else 0.5, 1.0):
-        parts = base + [desc]
-        if abs(sum(parts) / 4 - want) < 1e-4:
-            return ""
-        for readme, value in ((1.0, README_LONG), (0.5, README_SHORT)):
-            if abs((sum(parts) + readme) / 5 - want) < 1e-4:
-                return value
-    return ""
 
 
 def row(m):
@@ -74,7 +59,7 @@ def row(m):
         "version": m.get("version") or "", "latest_release": mt.get("latest_release") or "",
         "days_since_release": _n(mt.get("days_since_release")), "releases_12m": _n(mt.get("releases_12m")),
         "first_release": mt.get("first_release") or "", "deprecated": "True" if "deprecated" in ev.get("gates", []) else "",
-        "readme_len": readme_len(m), "source": ev.get("source") or "", "fetched_on": ev.get("fetched_on") or "",
+        "readme_len": README_LEN.get(ev.get("readme"), ""), "source": ev.get("source") or "", "fetched_on": ev.get("fetched_on") or "",
     }
 
 

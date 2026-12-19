@@ -19,10 +19,12 @@ geolocation maps color colors terminal-colors ansi progress spinner prompt inqui
 http-client proxy rate-limit retry cors cookie headers url querystring encoding base64 buffer binary image-processing video audio
 nodejs node npm monorepo build tooling git github ci""".split()
 QUERIES = ['keywords:' + k for k in dict.fromkeys(KW)]
+PAUSE = 2  # seconds between search requests
 def run(q):
     out = []
     for frm in (0, 250, 500, 750):
         d = getj('https://registry.npmjs.org/-/v1/search?' + urllib.parse.urlencode({'text': q, 'size': 250, 'from': frm}))
+        time.sleep(PAUSE)
         if not d or not d.get('objects'):
             break
         out += d['objects']
@@ -30,7 +32,7 @@ def run(q):
             break
     return q, out
 seen = {}
-with cf.ThreadPoolExecutor(6) as ex:
+with cf.ThreadPoolExecutor(1) as ex:  # one request at a time: the search API refuses bursts (HTTP 429)
     for q, objs in ex.map(run, QUERIES):
         for o in objs:
             p = o['package']; n = p['name']
@@ -44,4 +46,4 @@ with cf.ThreadPoolExecutor(6) as ex:
                 matched_keywords=[q[9:]], score=o.get('score'), flags=o.get('flags'))
         print(q, len(objs), len(seen), file=sys.stderr, flush=True)
 json.dump(list(seen.values()), open(RAW + '/npm_search.json', 'w'))
-print('npm total', len(seen))
+finish('npm search', len(seen))

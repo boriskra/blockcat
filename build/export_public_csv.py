@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write the public version of the inventory CSV (the release asset that build_catalog.py rebuilds from).
+"""Write the public version of a freshly harvested inventory CSV, the input of build_catalog.py --public.
 
   python build/export_public_csv.py building_blocks.csv building_blocks_public.csv [--redact FILE]
 

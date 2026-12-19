@@ -177,7 +177,9 @@ python build/catalog_to_csv.py                # data/catalog.jsonl.gz -> buildin
 python build/build_catalog.py building_blocks_public.csv --out data --public
 ```
 
-Use this to change the build (taxonomy rules, scoring, license classes) and rebuild without fetching anything. With the build unchanged, the rebuild reproduces the published data byte for byte; `tests/test_rebuild.py` checks this. `build/catalog_to_csv.py` lists what the recovered inventory approximates (README lengths, and license texts the personal-data scrub removed).
+Use this to change the build (taxonomy rules, scoring, license classes) and rebuild without fetching anything. With the build unchanged, the rebuild reproduces the published data byte for byte, and `tests/test_rebuild.py` fails if it does not. So a change to the build that alters its output has to come with regenerated `data/`: run the two commands above and commit the result with the change.
+
+The published catalog is its own source. It keeps the first paragraph of each registry description (at most 300 characters), not the full text the December 2026 survey fetched, so taxonomy and scoring work sees only those summaries until a new harvest. That survey's inventory had 23,014 rows, of which 422 Docker Hub rows were left out of the public data; `data/stats.json` counts the 22,592 public rows. `build/catalog_to_csv.py` lists what the recovered inventory approximates (README lengths, and license texts the personal-data scrub removed).
 
 For fresh data, run the scripts in [harvest/](harvest/) (the command sequence is in [harvest/README.md](harvest/README.md)), then:
 

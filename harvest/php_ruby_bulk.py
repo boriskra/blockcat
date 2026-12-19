@@ -39,4 +39,4 @@ out = []
 with cf.ThreadPoolExecutor(6) as ex:
     out = list(ex.map(one, list(dict.fromkeys(names))))
 write_jsonl(RAW + '/%s.jsonl' % which, out)
-print(which, len(out))
+finish(which, sum(1 for x in out if not x.get('error')))

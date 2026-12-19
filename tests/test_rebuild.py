@@ -1,4 +1,10 @@
-"""The published data can be rebuilt from itself: catalog -> inventory CSV -> build, byte for byte."""
+"""The published data can be rebuilt from itself: catalog -> inventory CSV -> build, byte for byte.
+
+If you changed the build (taxonomy, scoring, license rules) and this fails, regenerate data/ and commit it with the change:
+
+    python build/catalog_to_csv.py
+    python build/build_catalog.py building_blocks_public.csv --out data --public
+"""
 import gzip, os, subprocess, sys, tempfile, unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -23,7 +29,7 @@ class Rebuild(unittest.TestCase):
             names += [os.path.join("capabilities", n) for n in sorted(os.listdir(os.path.join(DATA, "capabilities")))]
             self.assertEqual(sorted(os.listdir(os.path.join(out, "capabilities"))), sorted(os.listdir(os.path.join(DATA, "capabilities"))))
             for name in names:
-                self.assertEqual(read(os.path.join(DATA, name)), read(os.path.join(out, name)), name + " differs from a rebuild")
+                self.assertEqual(read(os.path.join(DATA, name)), read(os.path.join(out, name)), name + " differs from a rebuild; see this file's docstring")
 
 
 if __name__ == "__main__":

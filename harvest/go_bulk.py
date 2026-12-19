@@ -1,18 +1,27 @@
+"""Go modules listed in awesome-go, with their latest version (proxy.golang.org) and importer counts (pkg.go.dev)."""
 import os
 import sys, json, re, concurrent.futures as cf, urllib.request
 from common import *
-md = get('https://raw.githubusercontent.com/avelino/awesome-go/main/README.md')
-open(RAW + '/awesome-go.md', 'w').write(md)
-cat = ''; items = {}
-for line in md.splitlines():
-    h = re.match(r'^#{2,4} (.+)', line)
-    if h: cat = h.group(1).strip(); continue
-    m = re.match(r'\s*[-*] \[([^\]]+)\]\((https://github\.com/[^/)\s]+/[^/)\s#]+)[^)]*\)\s*[-–]?\s*(.*)', line)
-    if m:
-        url = m.group(2).rstrip('/')
-        mod = url.replace('https://', '')
-        if mod.lower() not in items:
-            items[mod.lower()] = dict(module=mod, name=m.group(1), awesome_category=cat, description=m.group(3).strip())
+
+
+def listed():
+    md = get('https://raw.githubusercontent.com/avelino/awesome-go/main/README.md')
+    if md is None:
+        sys.exit('awesome-go README: request failed; run again')
+    open(RAW + '/awesome-go.md', 'w', encoding='utf-8').write(md)
+    cat = ''; items = {}
+    for line in md.splitlines():
+        h = re.match(r'^#{2,4} (.+)', line)
+        if h: cat = h.group(1).strip(); continue
+        m = re.match(r'\s*[-*] \[([^\]]+)\]\((https://github\.com/[^/)\s]+/[^/)\s#]+)[^)]*\)\s*[-–]?\s*(.*)', line)
+        if m:
+            url = m.group(2).rstrip('/')
+            mod = url.replace('https://', '')
+            if mod.lower() not in items:
+                items[mod.lower()] = dict(module=mod, name=m.group(1), awesome_category=cat, description=m.group(3).strip())
+    return items
+
+
 def esc(p): return re.sub(r'[A-Z]', lambda m: '!' + m.group(0).lower(), p)
 def importers(mod):
     try:
@@ -29,7 +38,9 @@ def importers(mod):
                 if 'ImportedBy-list' in t or 'No known importers' in t:
                     return 0, None
     except Exception as e:
+        failed('https://pkg.go.dev/%s?tab=importedby' % mod, type(e).__name__)
         return None, None
+    failed('https://pkg.go.dev/%s?tab=importedby' % mod, 'no importer count on the page')
     return None, None
 def one(it):
     mod = it['module']
@@ -47,10 +58,14 @@ def one(it):
     it['importing_modules'] = im
     it['importing_packages'] = int(ip.replace(',', '')) if ip else None
     return it
-out = []
-with cf.ThreadPoolExecutor(8) as ex:
-    for i, r in enumerate(ex.map(one, list(items.values()))):
-        out.append(r)
-        if i % 200 == 0: print(i, len(items), file=sys.stderr, flush=True)
-write_jsonl(RAW + '/go.jsonl', out)
-print('go', len(out))
+
+
+if __name__ == '__main__':
+    items = listed()
+    out = []
+    with cf.ThreadPoolExecutor(8) as ex:
+        for i, r in enumerate(ex.map(one, list(items.values()))):
+            out.append(r)
+            if i % 200 == 0: print(i, len(items), file=sys.stderr, flush=True)
+    write_jsonl(RAW + '/go.jsonl', out)
+    finish('Go modules', len(out))

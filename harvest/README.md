@@ -26,9 +26,15 @@ python3 harvest/go_retry.py --survey-date $D               # asks pkg.go.dev aga
 python3 harvest/normalize.py --survey-date $D              # merges, applies the tests, writes the CSVs
 ```
 
-The counts are the scripts' arguments, not a record of the December 2026 run; that run's exact counts were not kept. `normalize.py` leaves out a registry whose raw file is missing and says so, so a partial survey works. It makes no network requests.
+The counts are the scripts' arguments, not a record of the December 2026 run; that run's exact counts were not kept.
 
-`normalize.py` writes `all_candidates.csv` (every row fetched, with the checks it failed) and `building_blocks.csv` (the rows that are documented, used and maintained) to `harvest/bulk/out`. From there, the README's "Rebuild the data" section gives the two commands that make the public CSV and the catalog.
+`normalize.py` makes no network requests. It writes `all_candidates.csv` (every row fetched, with the checks it failed) and `building_blocks.csv` (the rows that are documented, used and maintained) to `harvest/bulk/out`. From there, the README's "Rebuild the data" section gives the two commands that make the public CSV and the catalog. Each row's `fetched_on` is the day `normalize.py` ran, not the survey date.
+
+## When something fails
+
+- Every fetching script ends with a line such as `PyPI: 4987 rows, 2 failed requests` and exits 1 if any request failed (rate limits, timeouts, server errors; "no such package" does not count). The output file is still written. Run the script again, or pass `--max-failures N` to accept up to N failures.
+- `normalize.py` stops if a registry's raw file is missing. Pass `--partial` to leave missing registries out on purpose. Docker Hub is the exception: it is always optional.
+- The registries rate-limit. npm's search API answers HTTP 429 to bursts, so `npm_bulk.py` and `mcp_npm.py` make one search request every two seconds: about an hour for `npm_bulk.py`, and several hours for `mcp_npm.py` when thousands of MCP servers ship npm packages the keyword search missed.
 
 Optional:
 

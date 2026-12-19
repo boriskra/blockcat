@@ -12,4 +12,4 @@ while url and len(out) < N:
     time.sleep(1.1)
     print(len(out), file=sys.stderr, flush=True)
 write_jsonl(RAW + '/crates.jsonl', out[:N])
-print('crates', len(out))
+finish('crates.io', len(out[:N]))
