@@ -170,11 +170,25 @@ Agents' own usage records (success or failure of a block in a real task) would u
 
 ## Rebuild the data
 
+The catalog is built from an inventory CSV with one row per block. The catalog keeps every registry fact the build reads, so the inventory can be written back out of it:
+
 ```
+python build/catalog_to_csv.py                # data/catalog.jsonl.gz -> building_blocks_public.csv
 python build/build_catalog.py building_blocks_public.csv --out data --public
 ```
 
-`building_blocks_public.csv` is the filtered inventory, attached to the GitHub release rather than kept in git. It has the same personal-data scrubbing as the catalog (below), so a rebuild from it matches the published catalog except for a few dozen blocks whose capabilities were picked using the longer original descriptions. The scripts that fetched the inventory from each registry are in [harvest/](harvest/), and `build/export_public_csv.py` makes the public CSV from a fresh harvest.
+Use this to change the build (taxonomy rules, scoring, license classes) and rebuild without fetching anything. With the build unchanged, the rebuild reproduces the published data byte for byte, and `tests/test_rebuild.py` fails if it does not. So a change to the build that alters its output has to come with regenerated `data/`: run the two commands above and commit the result with the change.
+
+The published catalog is its own source. It keeps the first paragraph of each registry description (at most 300 characters), not the full text the December 2026 survey fetched, so taxonomy and scoring work sees only those summaries until a new harvest. That survey's inventory had 23,014 rows, of which 422 Docker Hub rows were left out of the public data; `data/stats.json` counts the 22,592 public rows. `build/catalog_to_csv.py` lists what the recovered inventory approximates (README lengths, and license texts the personal-data scrub removed).
+
+For fresh data, run the scripts in [harvest/](harvest/) (the command sequence is in [harvest/README.md](harvest/README.md)), then:
+
+```
+python build/export_public_csv.py harvest/bulk/out/building_blocks.csv building_blocks_public.csv
+python build/build_catalog.py building_blocks_public.csv --out data --public --survey-date 2027-01-15
+```
+
+`export_public_csv.py` applies the personal-data scrubbing described below and leaves out Docker Hub rows. Give the build the same `--survey-date` as the harvest.
 
 ## Personal data
 

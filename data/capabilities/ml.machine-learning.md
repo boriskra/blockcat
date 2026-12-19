@@ -2,7 +2,7 @@
 
 Training and running ML models, tensors, datasets.
 
-524 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
+525 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
 
 ## python (360)
 
@@ -98,9 +98,10 @@ Training and running ML models, tensors, datasets.
 | `pkg:composer/flowframe/laravel-trend` | 0.41 | Easily generate model trends |
 | `pkg:composer/laragear/meta-model` | 0.28 | Let other developers customize your package model and migrations |
 
-## ruby (2)
+## ruby (3)
 
 | block | rank | summary |
 |---|---|---|
 | `pkg:gem/globalid` | 0.86 | URIs for your models makes it easy to pass references around. |
 | `pkg:gem/cocoapods-core` | 0.69 | The CocoaPods-Core gem provides support to work with the models of CocoaPods. |
+| `pkg:gem/ancestry` | 0.42 | Ancestry allows the records of a ActiveRecord model to be organized in a tree structure, using the materialize |

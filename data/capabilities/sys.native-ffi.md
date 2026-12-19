@@ -2,7 +2,7 @@
 
 FFI, native addons, OS/system info, hardware.
 
-595 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
+593 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
 
 ## python (211)
 
@@ -64,13 +64,12 @@ FFI, native addons, OS/system info, hardware.
 | `pkg:npm/node-llama-cpp` | 0.76 | Run AI models locally on your machine with node.js bindings for llama.cpp. Enforce a JSON schema on the model  |
 | `pkg:npm/%40rolldown/binding-wasm32-wasi` | 0.76 | Fast JavaScript/TypeScript bundler in Rust with Rollup-compatible API. |
 
-## rust (179)
+## rust (178)
 
 | block | rank | summary |
 |---|---|---|
 | `pkg:cargo/libc` | 0.89 | Raw FFI bindings to platform libraries like libc. |
 | `pkg:cargo/rustix` | 0.88 | Safe Rust bindings to POSIX/Unix/Linux/Winsock-like syscalls |
-| `pkg:cargo/zeroize` | 0.85 | Securely clear secrets from memory with a simple trait built on stable Rust primitives which guarantee memory  |
 | `pkg:cargo/const-oid` | 0.84 | Const-friendly implementation of the ISO/IEC Object Identifier (OID) standard as defined in ITU X.660, with su |
 | `pkg:cargo/powerfmt` | 0.82 | `powerfmt` is a library that provides utilities for formatting values. This crate makes it significantly easie |
 | `pkg:cargo/cpufeatures` | 0.82 | Lightweight runtime CPU feature detection for aarch64, loongarch64, and x86/x86_64 targets, with no_std suppor |
@@ -93,17 +92,17 @@ FFI, native addons, OS/system info, hardware.
 | `pkg:cargo/schannel` | 0.78 | Schannel bindings for rust, allowing SSL/TLS (e.g. https) without openssl |
 | `pkg:cargo/chacha20` | 0.77 | The ChaCha20 stream cipher (RFC 8439) implemented in pure Rust using traits from the RustCrypto `cipher` crate |
 | `pkg:cargo/wasm-streams` | 0.76 | Bridging between web streams and Rust streams using WebAssembly |
+| `pkg:cargo/ctor` | 0.76 | Global, no_std-compatible constructors for all platforms that run before main (like C/C++ __attribute__((const |
 
-## ruby (14)
+## ruby (13)
 
 | block | rank | summary |
 |---|---|---|
 | `pkg:gem/rugged` | 0.69 | Rugged is a Ruby bindings to the libgit2 linkable C Git library. This is for testing and using the libgit2 lib |
 | `pkg:gem/llhttp-ffi` | 0.68 | Ruby FFI bindings for llhttp. |
 | `pkg:gem/gpgme` | 0.63 | Ruby-GPGME is a Ruby language binding of GPGME (GnuPG Made Easy). GnuPG Made Easy (GPGME) is a library designe |
-| `pkg:gem/byebug` | 0.62 | Byebug is a Ruby debugger. It's implemented using the TracePoint C API for execution control and the Debug Ins |
-| `pkg:gem/binding_of_caller` | 0.61 | Provides the Binding#of_caller method. |
 | `pkg:gem/stackprof` | 0.59 | stackprof is a fast sampling profiler for ruby code, with cpu, wallclock and object allocation samplers. |
+| `pkg:gem/binding_of_caller` | 0.58 | Provides the Binding#of_caller method. |
 | `pkg:gem/http_parser.rb` | 0.55 | Ruby bindings to https://github.com/joyent/http-parser and https://github.com/http-parser/http-parser.java |
 | `pkg:gem/ffi-yajl` | 0.55 | Ruby FFI wrapper around YAJL 2.x |
 | `pkg:gem/ruby-vips` | 0.54 | ruby-vips is a binding for the libvips image processing library. It is fast and it can process large images wi |

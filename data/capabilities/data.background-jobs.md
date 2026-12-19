@@ -2,7 +2,7 @@
 
 Job queues, workers, cron, task scheduling.
 
-287 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
+284 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
 
 ## javascript (134)
 
@@ -86,12 +86,11 @@ Job queues, workers, cron, task scheduling.
 | `pkg:composer/spiral-packages/scheduler` | 0.39 | The scheduler is a package for spiral framework. It will help to managing scheduled tasks on your server. |
 | `pkg:composer/crunzphp/crunz` | 0.39 | Schedule your tasks right from the code. |
 
-## ruby (16)
+## ruby (14)
 
 | block | rank | summary |
 |---|---|---|
 | `pkg:gem/fugit` | 0.85 | Time tools for flor and the floraison project. Cron parsing and occurrence computing. Timestamps and more. |
-| `pkg:gem/puma` | 0.81 | Puma is a simple, fast, multi-threaded, and highly parallel HTTP 1.1 server for Ruby/Rack applications. Puma i |
 | `pkg:gem/sidekiq` | 0.80 | Simple, efficient background processing for Ruby. |
 | `pkg:gem/sentry-sidekiq` | 0.70 | A gem that provides Sidekiq integration for the Sentry error logger |
 | `pkg:gem/whenever` | 0.68 | Clean ruby syntax for writing and deploying cron jobs. |
@@ -101,17 +100,15 @@ Job queues, workers, cron, task scheduling.
 | `pkg:gem/resque-scheduler` | 0.53 | Light weight job scheduling on top of Resque. Adds methods enqueue_at/enqueue_in to schedule jobs in the futur |
 | `pkg:gem/opentelemetry-instrumentation-sidekiq` | 0.52 | Sidekiq instrumentation for the OpenTelemetry framework |
 | `pkg:gem/sidekiq-unique-jobs` | 0.51 | Prevents simultaneous Sidekiq jobs with the same unique arguments to run. Highly configurable to suite your sp |
-| `pkg:gem/airbrake-ruby` | 0.50 | Airbrake Ruby is a plain Ruby notifier for Airbrake (https://airbrake.io), the leading exception reporting ser |
 | `pkg:gem/sidekiq-scheduler` | 0.48 | Light weight job scheduling extension for Sidekiq that adds support for queueing jobs in a recurring way. |
 | `pkg:gem/rspec-sidekiq` | 0.47 | Simple testing of Sidekiq jobs via a collection of matchers and helpers |
 | `pkg:gem/delayed_job` | 0.44 | Delayed_job (or DJ) encapsulates the common pattern of asynchronously executing longer tasks in the background |
 | `pkg:gem/groupdate` | 0.44 | The simplest way to group temporal data |
 
-## rust (5)
+## rust (4)
 
 | block | rank | summary |
 |---|---|---|
-| `pkg:cargo/jiff` | 0.80 | A date-time library that encourages you to jump into the pit of success. |
 | `pkg:cargo/scheduled-thread-pool` | 0.53 | A scheduled thread pool |
 | `pkg:cargo/temporal_rs` | 0.47 | Temporal in Rust is an implementation of the TC39 Temporal Builtin Proposal in Rust. |
 | `pkg:cargo/cron` | 0.45 | A cron expression parser and schedule explorer. |

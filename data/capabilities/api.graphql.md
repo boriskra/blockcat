@@ -2,9 +2,9 @@
 
 GraphQL servers, clients and tooling.
 
-224 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
+219 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
 
-## javascript (189)
+## javascript (184)
 
 | block | rank | summary |
 |---|---|---|

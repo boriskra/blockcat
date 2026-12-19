@@ -52,6 +52,9 @@ SOURCE_AVAILABLE = re.compile(r"^(licenseref-|busl|sspl|fsl-|sul-|elastic|elv2$|
 _SEVERITY = ["permissive", "copyleft", "unrecognized", "not-open-or-custom"]  # best to worst
 
 
+README_SUBSTANTIAL = 2000  # characters; a registry README at least this long counts fully toward hygiene
+
+
 def _license_id_class(tok):
     t = tok.strip().lower()
     if t in PERMISSIVE:
@@ -338,8 +341,10 @@ def main():
         hy = [1.0 if r.get("repo") else 0.0, 1.0 if r.get("docs") else 0.0, 1.0 if lic_spdx else 0.0,
               1.0 if len(b["desc"]) >= 40 else 0.5]
         rl = num(r.get("readme_len"))
+        readme = None  # kept in the manifest, so the inventory can be written back out of the catalog
         if rl is not None:
-            hy.append(1.0 if rl >= 2000 else 0.5)
+            readme = "substantial" if rl >= README_SUBSTANTIAL else "brief"
+            hy.append(1.0 if readme == "substantial" else 0.5)
         hygiene = sum(hy) / len(hy)
         P = 0.55 * adoption + 0.30 * maint + 0.15 * hygiene
         a0, b0, score, rank = posterior(P)
@@ -404,6 +409,7 @@ def main():
                         "value_2": num(r.get("use_value_2")) if num(r.get("use_value_2")) is not None else (r.get("use_value_2") or None),
                         "percentile_in_ecosystem": round(adoption_pct or 0, 4)},
                 "subscores": {"adoption": round(adoption, 4), "maintenance": round(maint, 4), "hygiene": round(hygiene, 4)},
+                "readme": readme,
                 "prior_P": round(P, 4), "k": K_PRIOR, "alpha0": round(a0, 3), "beta0": round(b0, 3),
                 "usage_records": {"successes": 0, "failures": 0, "distinct_sources": 0},
                 "score": round(score, 4), "rank_p10": round(rank, 4), "rank_quantile": RANK_QUANTILE,

@@ -2,7 +2,7 @@
 
 Clients for SQL and NoSQL databases.
 
-545 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
+544 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
 
 ## javascript (304)
 
@@ -118,7 +118,7 @@ Clients for SQL and NoSQL databases.
 | `pkg:cargo/mysql_common` | 0.38 | MySql protocol primitives |
 | `pkg:cargo/deadpool-redis` | 0.38 | Dead simple async pool for redis |
 
-## ruby (21)
+## ruby (20)
 
 | block | rank | summary |
 |---|---|---|
@@ -127,7 +127,6 @@ Clients for SQL and NoSQL databases.
 | `pkg:gem/redis-client` | 0.78 | Simple low-level client for Redis 6+ |
 | `pkg:gem/pg` | 0.78 | Pg is the Ruby interface to the PostgreSQL RDBMS. It works with PostgreSQL 10 and later. |
 | `pkg:gem/aws-sdk-dynamodb` | 0.77 | Official AWS Ruby gem for Amazon DynamoDB (DynamoDB). This gem is part of the AWS SDK for Ruby. |
-| `pkg:gem/http-cookie` | 0.76 | HTTP::Cookie is a Ruby library to handle HTTP Cookies based on RFC 6265. It has with security, standards compl |
 | `pkg:gem/sqlite3` | 0.76 | Ruby library to interface with the SQLite3 database engine (http://www.sqlite.org). Precompiled binaries are a |
 | `pkg:gem/mongo` | 0.72 | A pure-Ruby driver for connecting to, querying, and manipulating MongoDB databases. Officially developed and s |
 | `pkg:gem/elasticsearch-api` | 0.70 | Ruby API for Elasticsearch. See the `elasticsearch` gem for full integration. |

@@ -4,7 +4,7 @@ Google Cloud / Firebase clients.
 
 286 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
 
-## javascript (126)
+## javascript (125)
 
 | block | rank | summary |
 |---|---|---|
@@ -29,10 +29,10 @@ Google Cloud / Firebase clients.
 | `pkg:npm/%40react-native-firebase/messaging` | 0.81 | React Native Firebase - React Native Firebase provides native integration of Firebase Cloud Messaging (FCM) fo |
 | `pkg:npm/%40google-cloud/tasks` | 0.80 | Cloud Tasks API client for Node.js |
 | `pkg:npm/%40react-native-firebase/analytics` | 0.80 | React Native Firebase - The analytics module provides out of the box support with Google Analytics for Firebas |
-| `pkg:npm/superstatic` | 0.80 | A static file server for fancy apps |
 | `pkg:npm/%40google-cloud/monitoring` | 0.80 | Stackdriver Monitoring API client for Node.js |
 | `pkg:npm/%40google-cloud/vision` | 0.79 | Google Cloud Vision API client for Node.js |
 | `pkg:npm/%40google-cloud/translate` | 0.79 | Cloud Translation API Client Library for Node.js |
+| `pkg:npm/%40google-cloud/compute` | 0.78 | Google Compute Engine Client Library for Node.js |
 
 ## python (121)
 
@@ -103,7 +103,7 @@ Google Cloud / Firebase clients.
 | `pkg:cargo/gcp_auth` | 0.47 | Google cloud platform (GCP) authentication using default and custom service accounts |
 | `pkg:cargo/google-cloud-type` | 0.45 | Google Cloud Client Libraries for Rust - Common Types |
 
-## ruby (9)
+## ruby (10)
 
 | block | rank | summary |
 |---|---|---|
@@ -115,6 +115,7 @@ Google Cloud / Firebase clients.
 | `pkg:gem/googleapis-common-protos` | 0.74 | Common gRPC and protocol buffer classes used in Google APIs |
 | `pkg:gem/fog-google` | 0.68 | This library can be used as a module for `fog` or as standalone provider to use the Google Cloud in applicatio |
 | `pkg:gem/google-cloud-pubsub` | 0.58 | google-cloud-pubsub is the official library for Google Cloud Pub/Sub. |
+| `pkg:gem/google-apis-firebaseappdistribution_v1` | 0.50 | This is the simple REST client for Firebase App Distribution API V1. Simple REST clients are Ruby client libra |
 | `pkg:gem/fastlane-plugin-firebase_app_distribution` | 0.48 | Release your beta builds to Firebase App Distribution. https://firebase.google.com/docs/app-distribution |
 
 ## mcp (1)

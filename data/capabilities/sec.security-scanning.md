@@ -2,7 +2,7 @@
 
 Vulnerability scanning, sanitizing, SAST, secrets detection.
 
-73 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
+72 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
 
 ## javascript (41)
 
@@ -67,11 +67,10 @@ Vulnerability scanning, sanitizing, SAST, secrets detection.
 | `pkg:pypi/navi-sanitize` | 0.51 | Deterministic sanitization for untrusted text: strips invisible and control characters, applies NFKC and repla |
 | `pkg:pypi/nvdlib` | 0.48 | A simple wrapper for the National Vulnerability CVE/CPE API |
 
-## ruby (5)
+## ruby (4)
 
 | block | rank | summary |
 |---|---|---|
-| `pkg:gem/loofah` | 0.94 | Loofah is a general library for manipulating and transforming HTML/XML documents and fragments, built on top o |
 | `pkg:gem/rails-html-sanitizer` | 0.94 | HTML sanitization for Rails applications |
 | `pkg:gem/brakeman` | 0.77 | Brakeman detects security vulnerabilities in Ruby on Rails applications via static analysis. |
 | `pkg:gem/sanitize` | 0.67 | Sanitize is an allowlist-based HTML and CSS sanitizer. It removes all HTML and/or CSS from a string except the |

@@ -64,7 +64,7 @@ Promises, async runtimes, pools, parallelism.
 | `pkg:pypi/geventhttpclient` | 0.84 | HTTP client library for gevent |
 | `pkg:pypi/aiolimiter` | 0.83 | asyncio rate limiter, a leaky bucket implementation |
 
-## rust (103)
+## rust (102)
 
 | block | rank | summary |
 |---|---|---|
@@ -124,7 +124,7 @@ Promises, async runtimes, pools, parallelism.
 | `pkg:composer/laravel-notification-channels/twilio` | 0.40 | Provides Twilio notification channel for Laravel |
 | `pkg:composer/async-aws/sns` | 0.37 | SNS client, part of the AWS SDK provided by AsyncAws. |
 
-## ruby (16)
+## ruby (17)
 
 | block | rank | summary |
 |---|---|---|
@@ -137,6 +137,7 @@ Promises, async runtimes, pools, parallelism.
 | `pkg:gem/vcr` | 0.73 | Record your test suite's HTTP interactions and replay them during future test runs for fast, deterministic, ac |
 | `pkg:gem/async` | 0.62 | A concurrency framework for Ruby. |
 | `pkg:gem/capistrano` | 0.59 | Capistrano is a utility and framework for executing commands in parallel on multiple remote machines, via SSH. |
+| `pkg:gem/net-http-persistent` | 0.57 | Manages persistent connections using Net::HTTP including a thread pool for connecting to multiple hosts. |
 | `pkg:gem/shoryuken` | 0.53 | Shoryuken is a super efficient AWS SQS thread based message processor |
 | `pkg:gem/pusher` | 0.51 | Wrapper for Pusher Channels REST api: : https://pusher.com/channels |
 | `pkg:gem/re2` | 0.49 | Ruby bindings to RE2, "a fast, safe, thread-friendly alternative to backtracking regular expression engines li |

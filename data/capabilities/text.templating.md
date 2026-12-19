@@ -2,7 +2,7 @@
 
 Template engines and text rendering.
 
-159 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
+158 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
 
 ## javascript (76)
 
@@ -94,7 +94,7 @@ Template engines and text rendering.
 | `pkg:composer/ryangjchandler/blade-capture-directive` | 0.55 | Create inline partials in your Blade templates with ease. |
 | `pkg:composer/twig/cssinliner-extra` | 0.51 | A Twig extension to allow inlining CSS |
 
-## ruby (10)
+## ruby (9)
 
 | block | rank | summary |
 |---|---|---|
@@ -107,7 +107,6 @@ Template engines and text rendering.
 | `pkg:gem/erb` | 0.75 | An easy to use but powerful templating system for Ruby. |
 | `pkg:gem/slim` | 0.65 | Slim is a template language whose goal is reduce the syntax to the essential parts without becoming cryptic. |
 | `pkg:gem/mustache` | 0.64 | Inspired by ctemplate, Mustache is a framework-agnostic way to render logic-free views. |
-| `pkg:gem/flay` | 0.53 | Flay analyzes code for structural similarities. Differences in literal values, variable, class, method names,  |
 
 ## rust (5)
 

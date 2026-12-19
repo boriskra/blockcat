@@ -2,7 +2,7 @@
 
 Charts, plots, graphs, diagrams.
 
-317 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
+320 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
 
 ## javascript (231)
 
@@ -34,7 +34,7 @@ Charts, plots, graphs, diagrams.
 | `pkg:npm/pele` | 0.83 | A fast, lightweight Mermaid renderer that outputs themeable SVG. |
 | `pkg:npm/lightweight-charts` | 0.82 | Performant financial charts built with HTML5 canvas |
 
-## python (66)
+## python (67)
 
 | block | rank | summary |
 |---|---|---|
@@ -77,6 +77,16 @@ Charts, plots, graphs, diagrams.
 | `pkg:composer/leandrocfe/filament-apex-charts` | 0.48 | Apex Charts integration for Filament PHP. |
 | `pkg:composer/microsoft/microsoft-graph-core` | 0.43 | The Microsoft Graph Core SDK for PHP |
 
+## ruby (5)
+
+| block | rank | summary |
+|---|---|---|
+| `pkg:gem/ruby-prof` | 0.67 | ruby-prof is a fast code profiler for Ruby. It is a C extension and therefore is many times faster than the st |
+| `pkg:gem/chartkick` | 0.57 | Create beautiful JavaScript charts with one line of Ruby |
+| `pkg:gem/koala` | 0.52 | Koala is a lightweight, flexible Ruby SDK for Facebook. It allows read/write access to the social graph via th |
+| `pkg:gem/airbrake-ruby` | 0.50 | Airbrake Ruby is a plain Ruby notifier for Airbrake (https://airbrake.io), the leading exception reporting ser |
+| `pkg:gem/asciidoctor-kroki` | 0.50 | An extension for Asciidoctor to convert diagrams to images using https://kroki.io |
+
 ## mcp (4)
 
 | block | rank | summary |
@@ -94,14 +104,6 @@ Charts, plots, graphs, diagrams.
 | `pkg:cargo/gix-revwalk` | 0.59 | A crate providing utilities for walking the revision graph |
 | `pkg:cargo/criterion-plot` | 0.52 | Criterion's plotting library |
 | `pkg:cargo/guppy` | 0.44 | Track and query Cargo dependency graphs. |
-
-## ruby (3)
-
-| block | rank | summary |
-|---|---|---|
-| `pkg:gem/chartkick` | 0.57 | Create beautiful JavaScript charts with one line of Ruby |
-| `pkg:gem/koala` | 0.52 | Koala is a lightweight, flexible Ruby SDK for Facebook. It allows read/write access to the social graph via th |
-| `pkg:gem/asciidoctor-kroki` | 0.50 | An extension for Asciidoctor to convert diagrams to images using https://kroki.io |
 
 ## go (1)
 

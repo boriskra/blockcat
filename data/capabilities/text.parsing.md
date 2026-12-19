@@ -2,7 +2,7 @@
 
 Parser generators, lexers, ASTs, code analysis.
 
-661 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
+660 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
 
 ## javascript (346)
 
@@ -64,7 +64,7 @@ Parser generators, lexers, ASTs, code analysis.
 | `pkg:pypi/selectolax` | 0.84 | A fast HTML5 parser with CSS selectors, written in Cython, using the Lexbor engine. |
 | `pkg:pypi/ciso8601` | 0.84 | Fast ISO8601 date time parser for Python written in C |
 
-## rust (76)
+## rust (75)
 
 | block | rank | summary |
 |---|---|---|

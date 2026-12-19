@@ -2,7 +2,7 @@
 
 Retry, backoff, circuit breakers, timeouts.
 
-56 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
+47 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
 
 ## javascript (23)
 
@@ -50,24 +50,6 @@ Retry, backoff, circuit breakers, timeouts.
 | `pkg:pypi/wntr` | 0.41 | Water Network Tool for Resilience |
 | `pkg:pypi/waiter` | 0.39 | Delayed iteration for polling and retries. |
 
-## ruby (13)
-
-| block | rank | summary |
-|---|---|---|
-| `pkg:gem/retriable` | 0.80 | Retriable is a simple DSL to retry failed code blocks with randomized exponential backoff. This is especially  |
-| `pkg:gem/google-apis-iamcredentials_v1` | 0.77 | This is the simple REST client for IAM Service Account Credentials API V1. Simple REST clients are Ruby client |
-| `pkg:gem/google-apis-androidpublisher_v3` | 0.75 | This is the simple REST client for Google Play Android Developer API V3. Simple REST clients are Ruby client l |
-| `pkg:gem/google-apis-playcustomapp_v1` | 0.73 | This is the simple REST client for Google Play Custom App Publishing API V1. Simple REST clients are Ruby clie |
-| `pkg:gem/faraday-retry` | 0.60 | Catches exceptions and retries each request a limited number of times. |
-| `pkg:gem/gems` | 0.55 | A client for the RubyGems.org API and compatible hosts, with immutable response objects, trusted publishing, a |
-| `pkg:gem/google-apis-discovery_v1` | 0.54 | This is the simple REST client for API Discovery Service V1. Simple REST clients are Ruby client libraries tha |
-| `pkg:gem/google-apis-firebaseappdistribution_v1` | 0.50 | This is the simple REST client for Firebase App Distribution API V1. Simple REST clients are Ruby client libra |
-| `pkg:gem/google-apis-compute_v1` | 0.50 | This is the simple REST client for Compute Engine API V1. Simple REST clients are Ruby client libraries that p |
-| `pkg:gem/google-apis-sqladmin_v1beta4` | 0.50 | This is the simple REST client for Cloud SQL Admin API V1beta4. Simple REST clients are Ruby client libraries  |
-| `pkg:gem/google-apis-sheets_v4` | 0.49 | This is the simple REST client for Google Sheets API V4. Simple REST clients are Ruby client libraries that pr |
-| `pkg:gem/aws-sdk-resiliencehub` | 0.46 | Official AWS Ruby gem for AWS Resilience Hub. This gem is part of the AWS SDK for Ruby. |
-| `pkg:gem/google-apis-drive_v3` | 0.46 | This is the simple REST client for Google Drive API V3. Simple REST clients are Ruby client libraries that pro |
-
 ## rust (6)
 
 | block | rank | summary |
@@ -78,6 +60,15 @@ Retry, backoff, circuit breakers, timeouts.
 | `pkg:cargo/retry-policies` | 0.46 | A collection of plug-and-play retry policies for Rust projects. |
 | `pkg:cargo/retry` | 0.44 | Utilities for retrying operations that can fail. |
 | `pkg:cargo/reqwest-retry` | 0.38 | Retry middleware for reqwest. |
+
+## ruby (4)
+
+| block | rank | summary |
+|---|---|---|
+| `pkg:gem/retriable` | 0.80 | Retriable is a simple DSL to retry failed code blocks with randomized exponential backoff. This is especially  |
+| `pkg:gem/faraday-retry` | 0.60 | Catches exceptions and retries each request a limited number of times. |
+| `pkg:gem/gems` | 0.55 | A client for the RubyGems.org API and compatible hosts, with immutable response objects, trusted publishing, a |
+| `pkg:gem/aws-sdk-resiliencehub` | 0.46 | Official AWS Ruby gem for AWS Resilience Hub. This gem is part of the AWS SDK for Ruby. |
 
 ## php (1)
 

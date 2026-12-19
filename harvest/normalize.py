@@ -1,6 +1,5 @@
 import os
 import sys, json, csv, re, collections
-sys.path.insert(0, os.path.join(os.environ.get('HARVEST_ROOT', '.'), './bulk/scripts'))
 from common import *
 R = RAW
 # ---- Explicit thresholds (also written to rules.csv for the sheet) ----
@@ -31,13 +30,29 @@ rows = []
 def days(dt):
     d = pd(dt) if isinstance(dt, str) else dt
     return (NOW - d).days if d else None
+PARTIAL = flag('--partial')  # accept a survey that leaves registries out
+def have(name, made_by, optional=False):
+    """Path of a raw file, or None when its registry is left out: only with --partial, or for Docker Hub (local use only)."""
+    p = os.path.join(R, name)
+    if os.path.exists(p): return p
+    if not (PARTIAL or optional):
+        sys.exit('%s is missing: run harvest/%s first, or pass --partial to leave that registry out' % (p, made_by))
+    print('note: no %s (harvest/%s was not run), leaving it out' % (name, made_by), file=sys.stderr)
+    return None
+def lines(name, made_by, optional=False):
+    p = have(name, made_by, optional)
+    return [json.loads(l) for l in open(p)] if p else []
+def loadj(name, made_by, default):
+    p = have(name, made_by)
+    return json.load(open(p)) if p else default
 def add(**k):
     k.setdefault('fetched_on', FETCHED); rows.append(k)
 # npm
 import glob
+npm_rows = loadj('npm_search.json', 'npm_bulk.py', [])
 dep = {}
-for fn in glob.glob(R + '/npm_dep_s*.json'): dep.update(json.load(open(fn)))
-for x in json.load(open(R + '/npm_search.json')):
+for fn in sorted(glob.glob(R + '/npm_dep*.json')): dep.update(json.load(open(fn)))  # npm_deprecated.json and npm_dep_<tag>.json slices
+for x in npm_rows:
     dl = x['downloads_monthly']; dp = int(x['dependents'] or 0)
     dd = dep.get(x['name'])
     add(ecosystem='npm', name=x['name'], description=x['description'], keywords=', '.join(x['keywords'][:6]),
@@ -47,7 +62,8 @@ for x in json.load(open(R + '/npm_search.json')):
         readme_len='', used=(dl or 0) >= T['npm_dl'] or dp >= T['npm_dep'], stub=x['name'].startswith(('@types/', '@fontsource', '@girs/')) or 'type definitions for' in (x['description'] or '').lower(),
         unverifiable='Stars, Scorecard, release count' + ('' if dd else ', deprecation'), source='registry.npmjs.org search API (keyword queries)')
 # PyPI
-for x in [json.loads(l) for fn in ('/pypi.jsonl', '/pypi_2.jsonl') if os.path.exists(R + fn) for l in open(R + fn)]:
+pypi_meta = loadj('pypi_top_meta.json', 'pypi_bulk.py', {})
+for x in lines('pypi.jsonl', 'pypi_bulk.py') + (lines('pypi_2.jsonl', 'pypi_bulk.py') if os.path.exists(R + '/pypi_2.jsonl') else []):  # the second file is a later slice, if one was fetched
     st = x.get('dev_status', '')
     add(ecosystem='PyPI', name=x['name'], description=x.get('description', ''), keywords='', registry_url='https://pypi.org/project/%s/' % x['name'],
         repo=x.get('repo', ''), docs=x.get('docs') or x.get('homepage') or '', license=x.get('license', ''),
@@ -55,9 +71,9 @@ for x in [json.loads(l) for fn in ('/pypi.jsonl', '/pypi_2.jsonl') if os.path.ex
         version=x.get('version', ''), latest_release=(x.get('latest_release') or '')[:10], first_release=(x.get('first_release') or '')[:10],
         releases_12m=x.get('releases_12m', ''), deprecated=('Inactive' in st) or None, readme_len=x.get('readme_len', ''),
         used=x['downloads_30d'] >= T['pypi_dl'], stub=x['name'].startswith('types-'),
-        unverifiable='Stars, Scorecard, dependents' + (', all metadata' if x.get('error') else ''), source='hugovk/top-pypi-packages (%s) + pypi.org JSON API' % json.load(open(R + '/pypi_top_meta.json'))['last_update'][:10])
+        unverifiable='Stars, Scorecard, dependents' + (', all metadata' if x.get('error') else ''), source='hugovk/top-pypi-packages (%s) + pypi.org JSON API' % (pypi_meta.get('last_update') or '')[:10])
 # crates
-for x in map(json.loads, open(R + '/crates.jsonl')):
+for x in lines('crates.jsonl', 'crates_bulk.py'):
     add(ecosystem='crates.io', name=x['name'], description=x.get('description') or '', keywords='', registry_url='https://crates.io/crates/' + x['name'],
         repo=norm_repo(x.get('repository')), docs=x.get('documentation') or 'https://docs.rs/' + x['name'], license='',
         use_metric='90-day downloads (crates.io)', use_value=x['recent_downloads'], use_metric_2='All-time downloads (crates.io)', use_value_2=x['downloads'],
@@ -65,7 +81,7 @@ for x in map(json.loads, open(R + '/crates.jsonl')):
         releases_12m='', deprecated=bool(x.get('yanked')) or None, readme_len='', used=(x['recent_downloads'] or 0) >= T['crates_90d'], stub=False,
         unverifiable='License, release count, dependents, Scorecard; release date is the crate record update time', source='crates.io API (sorted by downloads)')
 # Go
-for x in map(json.loads, open(R + '/go.jsonl')):
+for x in lines('go.jsonl', 'go_bulk.py'):
     im = x.get('importing_modules')
     add(ecosystem='Go', name=x['module'], description=x.get('description', ''), keywords=x.get('awesome_category', ''), registry_url='https://pkg.go.dev/' + x['module'],
         repo='https://' + x['module'], docs='https://pkg.go.dev/' + x['module'], license='', use_metric='Importing modules (pkg.go.dev)', use_value=im,
@@ -75,7 +91,7 @@ for x in map(json.loads, open(R + '/go.jsonl')):
         unverifiable='License, Scorecard, release count' + (', importers' if im is None else '') + (', version (module not on proxy)' if x.get('proxy') else ''),
         source='avelino/awesome-go + proxy.golang.org + pkg.go.dev importers')
 # Docker
-for x in map(json.loads, open(R + '/docker.jsonl')):
+for x in lines('docker.jsonl', 'docker_bulk.py', optional=True):
     n = x['name']; pulls = x.get('pull_count')
     if pulls is None:
         b = x.get('pull_bucket') or ''; m = re.match(r'([\d.]+)([KMB])?', b)
@@ -92,7 +108,7 @@ for x in map(json.loads, open(R + '/docker.jsonl')):
         unverifiable='Source repo, license, monthly pulls' + ('' if x.get('pull_count') else ', exact pull count (bucket only)'),
         source='hub.docker.com catalog search (sorted by pulls) + v2 repositories API')
 # Packagist
-for x in map(json.loads, open(R + '/packagist.jsonl')):
+for x in lines('packagist.jsonl', 'php_ruby_bulk.py'):
     if x.get('error'): continue
     add(ecosystem='Packagist', name=x['name'], description=x.get('description', ''), keywords=x.get('type', ''), registry_url='https://packagist.org/packages/' + x['name'],
         repo=x.get('repo', ''), docs=x.get('homepage', ''), license=x.get('license', ''), use_metric='Monthly installs (Packagist)', use_value=x.get('downloads_monthly'),
@@ -100,7 +116,7 @@ for x in map(json.loads, open(R + '/packagist.jsonl')):
         releases_12m=x.get('releases_12m', ''), deprecated=bool(x.get('abandoned')) or None, readme_len='', used=(x.get('downloads_monthly') or 0) >= T['packagist_dl'],
         stub=False, stars=x.get('github_stars'), unverifiable='Scorecard', source='packagist.org popular list + package API')
 # RubyGems
-for x in map(json.loads, open(R + '/rubygems.jsonl')):
+for x in lines('rubygems.jsonl', 'php_ruby_bulk.py'):
     if x.get('error'): continue
     add(ecosystem='RubyGems', name=x['name'], description=x.get('description', ''), keywords='', registry_url='https://rubygems.org/gems/' + x['name'],
         repo=x.get('repo', ''), docs=x.get('docs') or x.get('homepage', ''), license=x.get('license', ''), use_metric='All-time downloads (RubyGems)',
@@ -109,13 +125,13 @@ for x in map(json.loads, open(R + '/rubygems.jsonl')):
         deprecated=None, readme_len='', used=(x.get('downloads_total') or 0) >= T['rubygems_total'], stub=False,
         unverifiable='Monthly downloads, Scorecard, stars', source='rubygems.org search (sorted by downloads) + gems API')
 # MCP registry
-npm_by = {x['name']: x for x in json.load(open(R + '/npm_search.json'))}
+npm_by = {x['name']: x for x in npm_rows}
 if os.path.exists(R + '/mcp_npm.json'):
     for k, v in json.load(open(R + '/mcp_npm.json')).items():
         if v: npm_by.setdefault(k, v)
-pypi_top = {r['project'].lower(): r['download_count'] for r in getj('https://raw.githubusercontent.com/hugovk/top-pypi-packages/main/top-pypi-packages.min.json')['rows']}
+pypi_top = {r['project'].lower(): r['download_count'] for r in loadj('top-pypi-packages.json', 'pypi_bulk.py', {'rows': []})['rows']}
 mcp_seen = set()
-for x in json.load(open(os.path.join(os.environ.get('HARVEST_ROOT', '.'), './data/mcp_all.json'))):
+for x in loadj('mcp_all.json', 'fetch_lists.py', []):
     m = x['_meta'].get('io.modelcontextprotocol.registry/official', {})
     if not m.get('isLatest') or x['server']['name'] in mcp_seen: continue
     mcp_seen.add(x['server']['name'])
@@ -136,7 +152,7 @@ for x in json.load(open(os.path.join(os.environ.get('HARVEST_ROOT', '.'), './dat
         source='registry.modelcontextprotocol.io v0 API')
 # Public APIs (no use evidence)
 cat = ''
-for line in open(R + '/public-apis.md'):
+for line in open(have('public-apis.md', 'fetch_lists.py') or os.devnull):
     h = re.match(r'^### (.+)', line)
     if h: cat = h.group(1).strip(); continue
     m = re.match(r'^\| \[([^\]]+)\]\(([^)]+)\) \| ([^|]*) \|', line)
@@ -163,16 +179,18 @@ pref = {'npm': 'NPM', 'PyPI': 'PYP', 'crates.io': 'CRT', 'Go': 'GO', 'Docker Hub
 cnt = collections.Counter()
 for r in rows:
     cnt[r['ecosystem']] += 1; r['id'] = '%s-%05d' % (pref[r['ecosystem']], cnt[r['ecosystem']])
-os.makedirs(os.path.join(os.environ.get('HARVEST_ROOT', '.'), './bulk/out'), exist_ok=True)
-with open(os.path.join(os.environ.get('HARVEST_ROOT', '.'), './bulk/out/all_candidates.csv'), 'w', newline='') as f:
+os.makedirs(OUT, exist_ok=True)
+with open(OUT + '/all_candidates.csv', 'w', newline='', encoding='utf-8') as f:
     w = csv.DictWriter(f, COLS, extrasaction='ignore'); w.writeheader(); w.writerows(rows)
-with open(os.path.join(os.environ.get('HARVEST_ROOT', '.'), './bulk/out/building_blocks.csv'), 'w', newline='') as f:
+with open(OUT + '/building_blocks.csv', 'w', newline='', encoding='utf-8') as f:
     w = csv.DictWriter(f, COLS, extrasaction='ignore'); w.writeheader(); w.writerows(r for r in rows if r['passes'])
-json.dump(RULES, open(os.path.join(os.environ.get('HARVEST_ROOT', '.'), './bulk/out/rules.json'), 'w'))
+json.dump(RULES, open(OUT + '/rules.json', 'w'))
 stat = collections.defaultdict(collections.Counter)
 for r in rows:
     s = stat[r['ecosystem']]; s['fetched'] += 1
     for k in ('documented', 'used', 'maintained', 'passes'): s[k] += bool(r[k])
-json.dump(stat, open(os.path.join(os.environ.get('HARVEST_ROOT', '.'), './bulk/out/stats.json'), 'w'), indent=1)
+json.dump(stat, open(OUT + '/stats.json', 'w'), indent=1)
 for e in eco_order: print(e, dict(stat[e]))
+print('wrote', OUT + '/building_blocks.csv')
 print('TOTAL pass', sum(s['passes'] for s in stat.values()), 'fetched', len(rows))
+if not any(r['passes'] for r in rows): sys.exit('no row passed the tests: nothing to build from')

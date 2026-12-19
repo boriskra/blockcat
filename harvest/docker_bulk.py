@@ -1,6 +1,5 @@
 import os
 import sys, json, re, urllib.parse, concurrent.futures as cf
-sys.path.insert(0, os.path.join(os.environ.get('HARVEST_ROOT', '.'), './bulk/scripts'))
 from common import *
 KW = """'' database postgres mysql redis mongo cache queue kafka rabbitmq nats broker search elasticsearch opensearch vector
 proxy nginx traefik envoy haproxy gateway api web server http node python java golang rust php ruby dotnet
@@ -49,4 +48,4 @@ def detail(it):
 with cf.ThreadPoolExecutor(6) as ex:
     out = list(ex.map(detail, list(seen.values())))
 write_jsonl(RAW + '/docker.jsonl', out)
-print('docker', len(out))
+finish('Docker Hub', len(out))

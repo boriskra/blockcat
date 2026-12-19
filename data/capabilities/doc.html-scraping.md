@@ -2,7 +2,7 @@
 
 Parse HTML/DOM, scrape and crawl web pages.
 
-403 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
+402 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
 
 ## javascript (275)
 
@@ -94,7 +94,7 @@ Parse HTML/DOM, scrape and crawl web pages.
 | `pkg:composer/phpgt/cssxpath` | 0.39 | Convert CSS selectors to XPath queries. |
 | `pkg:composer/yajra/laravel-datatables-html` | 0.37 | Laravel DataTables HTML builder plugin |
 
-## ruby (13)
+## ruby (12)
 
 | block | rank | summary |
 |---|---|---|
@@ -104,7 +104,6 @@ Parse HTML/DOM, scrape and crawl web pages.
 | `pkg:gem/rdoc` | 0.83 | RDoc produces HTML and command-line documentation for Ruby projects. RDoc includes the +rdoc+ and +ri+ tools f |
 | `pkg:gem/haml` | 0.78 | An elegant, structured (X)HTML/XML templating engine. |
 | `pkg:gem/premailer` | 0.71 | Improve the rendering of HTML emails by making CSS inline, converting links and warning about unsupported code |
-| `pkg:gem/ox` | 0.56 | A fast XML parser and object serializer that uses only standard C lib. |
 | `pkg:gem/arbre` | 0.55 | Arbre makes it easy to generate HTML directly in Ruby |
 | `pkg:gem/better_html` | 0.54 | Better HTML for Rails. Provides sane html helpers that make it easier to do the right thing. |
 | `pkg:gem/html2text` | 0.53 | A Ruby component to convert HTML into a plain text format. |

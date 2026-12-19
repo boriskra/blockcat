@@ -2,9 +2,9 @@
 
 Derive/proc macros, decorators, reflection.
 
-277 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
+276 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
 
-## rust (190)
+## rust (189)
 
 | block | rank | summary |
 |---|---|---|

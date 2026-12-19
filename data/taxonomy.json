@@ -5,13 +5,13 @@
    "id": "net.http-client",
    "label": "HTTP client",
    "description": "Make HTTP requests to other services",
-   "listed_blocks": 190
+   "listed_blocks": 189
   },
   {
    "id": "net.retry-resilience",
    "label": "Retries and resilience",
    "description": "Retry, backoff, circuit breakers, timeouts",
-   "listed_blocks": 56
+   "listed_blocks": 47
   },
   {
    "id": "net.rate-limit",
@@ -29,25 +29,25 @@
    "id": "net.url-dns-network",
    "label": "URLs and low-level networking",
    "description": "URL parsing, DNS, IP, TCP/UDP sockets",
-   "listed_blocks": 279
+   "listed_blocks": 278
   },
   {
    "id": "web.server-framework",
    "label": "Web server framework",
    "description": "Build HTTP servers and web apps",
-   "listed_blocks": 1184
+   "listed_blocks": 1181
   },
   {
    "id": "web.frontend-framework",
    "label": "Frontend framework",
    "description": "UI frameworks and SSR/SSG meta-frameworks",
-   "listed_blocks": 2372
+   "listed_blocks": 2371
   },
   {
    "id": "web.ui-components",
    "label": "UI components",
    "description": "Component libraries, design systems, widgets",
-   "listed_blocks": 596
+   "listed_blocks": 595
   },
   {
    "id": "web.css-styling",
@@ -59,13 +59,13 @@
    "id": "web.state-management",
    "label": "State management",
    "description": "Client state stores and data fetching caches",
-   "listed_blocks": 185
+   "listed_blocks": 184
   },
   {
    "id": "api.graphql",
    "label": "GraphQL",
    "description": "GraphQL servers, clients and tooling",
-   "listed_blocks": 224
+   "listed_blocks": 219
   },
   {
    "id": "api.rpc",
@@ -83,19 +83,19 @@
    "id": "data.validation-schema",
    "label": "Validation and schemas",
    "description": "Validate data against schemas or rules",
-   "listed_blocks": 626
+   "listed_blocks": 624
   },
   {
    "id": "data.serialization",
    "label": "Serialization and formats",
    "description": "Parse and write JSON, YAML, TOML, CSV, XML, MessagePack",
-   "listed_blocks": 1057
+   "listed_blocks": 1055
   },
   {
    "id": "data.database-driver",
    "label": "Database drivers",
    "description": "Clients for SQL and NoSQL databases",
-   "listed_blocks": 545
+   "listed_blocks": 544
   },
   {
    "id": "data.orm-query",
@@ -137,7 +137,7 @@
    "id": "data.background-jobs",
    "label": "Background jobs and scheduling",
    "description": "Job queues, workers, cron, task scheduling",
-   "listed_blocks": 287
+   "listed_blocks": 284
   },
   {
    "id": "data.storage-files",
@@ -161,19 +161,19 @@
    "id": "text.templating",
    "label": "Templating",
    "description": "Template engines and text rendering",
-   "listed_blocks": 159
+   "listed_blocks": 158
   },
   {
    "id": "text.parsing",
    "label": "Parsers and ASTs",
    "description": "Parser generators, lexers, ASTs, code analysis",
-   "listed_blocks": 661
+   "listed_blocks": 660
   },
   {
    "id": "text.strings-unicode",
    "label": "Strings and Unicode",
    "description": "String manipulation, Unicode, case, slugs, diffing",
-   "listed_blocks": 499
+   "listed_blocks": 496
   },
   {
    "id": "text.i18n",
@@ -197,19 +197,19 @@
    "id": "sec.auth",
    "label": "Authentication and authorization",
    "description": "Login, OAuth/OIDC, JWT, sessions, permissions",
-   "listed_blocks": 554
+   "listed_blocks": 547
   },
   {
    "id": "sec.crypto",
    "label": "Cryptography and hashing",
    "description": "Encryption, signatures, hashes, TLS, random",
-   "listed_blocks": 442
+   "listed_blocks": 441
   },
   {
    "id": "sec.security-scanning",
    "label": "Security scanning",
    "description": "Vulnerability scanning, sanitizing, SAST, secrets detection",
-   "listed_blocks": 73
+   "listed_blocks": 72
   },
   {
    "id": "config.env-settings",
@@ -221,13 +221,13 @@
    "id": "cli.args",
    "label": "CLI argument parsing",
    "description": "Parse command-line arguments and build CLI apps",
-   "listed_blocks": 613
+   "listed_blocks": 612
   },
   {
    "id": "cli.terminal-ui",
    "label": "Terminal UI and output",
    "description": "Colors, spinners, progress bars, prompts, TUIs",
-   "listed_blocks": 613
+   "listed_blocks": 612
   },
   {
    "id": "obs.logging",
@@ -239,7 +239,7 @@
    "id": "obs.telemetry",
    "label": "Metrics, tracing and errors",
    "description": "OpenTelemetry, metrics, tracing, APM, error reporting",
-   "listed_blocks": 580
+   "listed_blocks": 579
   },
   {
    "id": "test.framework",
@@ -269,7 +269,7 @@
    "id": "dev.build-bundle",
    "label": "Build, bundle and compile",
    "description": "Bundlers, transpilers, compilers, build tools",
-   "listed_blocks": 933
+   "listed_blocks": 928
   },
   {
    "id": "dev.types",
@@ -281,13 +281,13 @@
    "id": "dev.packaging-release",
    "label": "Packaging, versioning and release",
    "description": "Package managers, monorepos, semver, release automation",
-   "listed_blocks": 575
+   "listed_blocks": 571
   },
   {
    "id": "dev.git-vcs",
    "label": "Git and version control",
    "description": "Git operations, hooks, diffs of repos",
-   "listed_blocks": 271
+   "listed_blocks": 270
   },
   {
    "id": "util.async-concurrency",
@@ -299,7 +299,7 @@
    "id": "util.fs-paths",
    "label": "Files, paths and globs",
    "description": "Filesystem helpers, globbing, file watching, temp files",
-   "listed_blocks": 793
+   "listed_blocks": 789
   },
   {
    "id": "util.process-shell",
@@ -317,7 +317,7 @@
    "id": "util.functional-collections",
    "label": "Utility and collections",
    "description": "General utility belts, collections, deep merge/clone",
-   "listed_blocks": 774
+   "listed_blocks": 772
   },
   {
    "id": "util.errors",
@@ -329,7 +329,7 @@
    "id": "dev.metaprogramming",
    "label": "Macros and metaprogramming",
    "description": "Derive/proc macros, decorators, reflection",
-   "listed_blocks": 277
+   "listed_blocks": 276
   },
   {
    "id": "util.dependency-injection",
@@ -347,7 +347,7 @@
    "id": "viz.charts",
    "label": "Charts and visualization",
    "description": "Charts, plots, graphs, diagrams",
-   "listed_blocks": 317
+   "listed_blocks": 320
   },
   {
    "id": "media.image",
@@ -371,13 +371,13 @@
    "id": "doc.html-scraping",
    "label": "HTML, DOM and scraping",
    "description": "Parse HTML/DOM, scrape and crawl web pages",
-   "listed_blocks": 403
+   "listed_blocks": 402
   },
   {
    "id": "geo.geospatial",
    "label": "Geospatial",
    "description": "Maps, coordinates, GIS, geocoding",
-   "listed_blocks": 214
+   "listed_blocks": 213
   },
   {
    "id": "comm.email",
@@ -389,7 +389,7 @@
    "id": "comm.messaging-notify",
    "label": "Chat, SMS and notifications",
    "description": "Slack, Discord, Telegram, SMS, push notifications",
-   "listed_blocks": 217
+   "listed_blocks": 216
   },
   {
    "id": "pay.payments",
@@ -401,7 +401,7 @@
    "id": "ml.machine-learning",
    "label": "Machine learning",
    "description": "Training and running ML models, tensors, datasets",
-   "listed_blocks": 524
+   "listed_blocks": 525
   },
   {
    "id": "ai.llm-client",
@@ -425,7 +425,7 @@
    "id": "cloud.aws",
    "label": "AWS SDKs and tools",
    "description": "Amazon Web Services clients",
-   "listed_blocks": 736
+   "listed_blocks": 734
   },
   {
    "id": "cloud.gcp",
@@ -437,13 +437,13 @@
    "id": "cloud.azure",
    "label": "Azure SDKs",
    "description": "Microsoft Azure clients",
-   "listed_blocks": 224
+   "listed_blocks": 223
   },
   {
    "id": "cloud.other-saas",
    "label": "Other SaaS APIs",
    "description": "Clients for other hosted services",
-   "listed_blocks": 1250
+   "listed_blocks": 1252
   },
   {
    "id": "infra.containers-k8s",
@@ -461,13 +461,13 @@
    "id": "sys.native-ffi",
    "label": "Native bindings and system",
    "description": "FFI, native addons, OS/system info, hardware",
-   "listed_blocks": 595
+   "listed_blocks": 593
   },
   {
    "id": "mobile.cross-platform",
    "label": "Mobile and desktop apps",
    "description": "React Native, Expo, Flutter, Electron, Tauri",
-   "listed_blocks": 819
+   "listed_blocks": 815
   },
   {
    "id": "svc.database-server",
@@ -491,7 +491,7 @@
    "id": "other",
    "label": "Other",
    "description": "Blocks the rule-based classifier could not place",
-   "listed_blocks": 2176
+   "listed_blocks": 2184
   }
  ]
 }

@@ -4,11 +4,12 @@ Error types, error handling, stack traces.
 
 113 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
 
-## javascript (52)
+## javascript (53)
 
 | block | rank | summary |
 |---|---|---|
 | `pkg:npm/react-error-boundary` | 0.94 | Simple reusable React error boundary component |
+| `pkg:npm/process-warning` | 0.92 | A small utility for creating warnings and emitting them. |
 | `pkg:npm/clean-stack` | 0.90 | Clean up error stack traces |
 | `pkg:npm/%40fastify/error` | 0.90 | A small utility, used by Fastify itself, for generating consistent error objects across your codebase and plug |
 | `pkg:npm/applicationinsights` | 0.85 | Microsoft Application Insights module for Node.js |
@@ -32,7 +33,6 @@ Error types, error handling, stack traces.
 | `pkg:npm/compilerr` | 0.65 | A kind of templating system to compile errors. |
 | `pkg:npm/%40noetic-tools/types` | 0.64 | Foundational type contracts and primitives shared across the Noetic framework (items, LLM config, adapters, st |
 | `pkg:npm/%40apideck/better-ajv-errors` | 0.63 | Human-friendly JSON Schema validation for APIs |
-| `pkg:npm/stacktracey` | 0.63 | Parses call stacks. Reads sources. Clean & filtered output. Sourcemaps. Node & browsers. |
 
 ## python (20)
 
@@ -100,13 +100,12 @@ Error types, error handling, stack traces.
 | `pkg:composer/spatie/laravel-error-share` | 0.50 | Share your Laravel errors to Flare |
 | `pkg:composer/rollbar/rollbar` | 0.45 | Monitors errors and exceptions and reports them to Rollbar |
 
-## ruby (8)
+## ruby (7)
 
 | block | rank | summary |
 |---|---|---|
 | `pkg:gem/google-cloud-errors` | 0.85 | google-cloud-errors defines error classes for google-cloud-ruby. |
 | `pkg:gem/shoulda-matchers` | 0.72 | Shoulda Matchers provides RSpec- and Minitest-compatible one-liners to test common Rails functionality that, i |
-| `pkg:gem/fluent-plugin-rewrite-tag-filter` | 0.64 | Fluentd Output filter plugin. It has designed to rewrite tag like mod_rewrite. Re-emmit a record with rewrited |
 | `pkg:gem/rollbar` | 0.55 | Track and debug errors in your Ruby applications with ease using Rollbar. With this gem, you can easily monito |
 | `pkg:gem/warning` | 0.55 | ruby-warning adds custom processing for warnings, including the ability to ignore specific warning messages, i |
 | `pkg:gem/airbrake-ruby` | 0.50 | Airbrake Ruby is a plain Ruby notifier for Airbrake (https://airbrake.io), the leading exception reporting ser |

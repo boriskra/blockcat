@@ -2,7 +2,7 @@
 
 URL parsing, DNS, IP, TCP/UDP sockets.
 
-279 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
+278 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
 
 ## javascript (164)
 
@@ -126,12 +126,11 @@ URL parsing, DNS, IP, TCP/UDP sockets.
 | `pkg:golang/github.com/jlaffaye/ftp` | 0.58 | Package ftp implements a FTP client as described in [RFC 959](https://tools.ietf.org/html/rfc959). |
 | `pkg:golang/github.com/hashicorp/mdns` | 0.43 | Simple mDNS (Multicast DNS) client/server library in Golang. |
 
-## ruby (6)
+## ruby (5)
 
 | block | rank | summary |
 |---|---|---|
 | `pkg:gem/rack-proxy` | 0.79 | A Rack app that provides request/response rewriting proxy capabilities with streaming. |
-| `pkg:gem/net-http-persistent` | 0.57 | Manages persistent connections using Net::HTTP including a thread pool for connecting to multiple hosts. |
 | `pkg:gem/friendly_id` | 0.53 | FriendlyId is the "Swiss Army bulldozer" of slugging and permalink plugins for Active Record. It lets you crea |
 | `pkg:gem/thruster` | 0.51 | A zero-config HTTP/2 proxy for lightweight production deployments |
 | `pkg:gem/google-apis-dns_v1` | 0.50 | This is the simple REST client for Cloud DNS API V1. Simple REST clients are Ruby client libraries that provid |

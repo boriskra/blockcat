@@ -2,7 +2,7 @@
 
 Component libraries, design systems, widgets.
 
-596 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
+595 listed blocks. Top 25 per language by evidence rank (Beta lower bound, public evidence only).
 
 ## javascript (550)
 
@@ -59,13 +59,12 @@ Component libraries, design systems, widgets.
 | `pkg:pypi/ipyvuetify` | 0.47 | Jupyter widgets based on vuetify UI components |
 | `pkg:pypi/qtawesome` | 0.38 | FontAwesome icons in PyQt and PySide applications |
 
-## php (14)
+## php (13)
 
 | block | rank | summary |
 |---|---|---|
 | `pkg:composer/blade-ui-kit/blade-icons` | 0.83 | A package to easily make use of icons in your Laravel Blade views. |
 | `pkg:composer/filament/widgets` | 0.74 | Build dashboards with charts, statistics, tables, and custom Livewire widgets. |
-| `pkg:composer/mollie/mollie-api-php` | 0.68 | Mollie API client library for PHP. Mollie is a European Payment Service provider and offers international paym |
 | `pkg:composer/symfony/ux-icons` | 0.67 | Renders local and remote SVG icons in your Twig templates. |
 | `pkg:composer/livewire/flux` | 0.63 | The official UI component library for Livewire. |
 | `pkg:composer/typo3/cms-rte-ckeditor` | 0.61 | TYPO3 CMS RTE CKEditor - Integration of CKEditor as a Rich Text Editor for the TYPO3 backend. |
