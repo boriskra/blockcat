@@ -25,7 +25,7 @@ with cf.ThreadPoolExecutor(4) as ex:
         for r in res:
             rp = (r.get('rate_plans') or [{}])[0].get('repositories') or [{}]
             rp = rp[0] if rp else {}
-            n = r['name']
+            n = r.get('slug') or r['name']  # the slug is the repository path; the name can be a display title ('Envoy' for dhi/envoy)
             if n in seen: continue
             seen[n] = dict(name=n, description=r.get('short_description') or '', source=r.get('source'),
                 publisher=(r.get('publisher') or {}).get('name'), star_count=r.get('star_count'),
