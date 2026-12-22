@@ -1,6 +1,5 @@
 import os
 import sys, json, re, urllib.parse, concurrent.futures as cf
-sys.path.insert(0, os.path.join(os.environ.get('HARVEST_ROOT', '.'), './bulk/scripts'))
 from common import *
 KW = """'' database postgres mysql redis mongo cache queue kafka rabbitmq nats broker search elasticsearch opensearch vector
 proxy nginx traefik envoy haproxy gateway api web server http node python java golang rust php ruby dotnet
@@ -26,7 +25,7 @@ with cf.ThreadPoolExecutor(4) as ex:
         for r in res:
             rp = (r.get('rate_plans') or [{}])[0].get('repositories') or [{}]
             rp = rp[0] if rp else {}
-            n = r['name']
+            n = r.get('slug') or r['name']  # the slug is the repository path; the name can be a display title ('Envoy' for dhi/envoy)
             if n in seen: continue
             seen[n] = dict(name=n, description=r.get('short_description') or '', source=r.get('source'),
                 publisher=(r.get('publisher') or {}).get('name'), star_count=r.get('star_count'),
@@ -49,4 +48,4 @@ def detail(it):
 with cf.ThreadPoolExecutor(6) as ex:
     out = list(ex.map(detail, list(seen.values())))
 write_jsonl(RAW + '/docker.jsonl', out)
-print('docker', len(out))
+finish('Docker Hub', len(out))

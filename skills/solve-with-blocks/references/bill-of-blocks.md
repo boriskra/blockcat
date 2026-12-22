@@ -11,7 +11,7 @@ Write it after step 3 and keep it current when a block is swapped.
 
 Problem: <one paragraph: who uses it, what goes in, what comes out, where it runs>
 Acceptance check: `<command>` gives <expected result>
-Catalog snapshot: <evidence.fetched_on from any manifest (`blocks.py show <id>`), e.g. 2026-12-09>
+Catalog snapshot: <evidence.fetched_on from any manifest (`blocks.py show <id>`), e.g. 2026-12-22>
 
 | Part | Filled by | Source | Evidence | Runner-up | Notes |
 | --- | --- | --- | --- | --- | --- |

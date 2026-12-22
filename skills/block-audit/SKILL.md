@@ -4,7 +4,7 @@ description: Use when reviewing the dependencies a project already has - inherit
 license: MIT
 compatibility: Needs Python 3.9+ (3.11+ to read pyproject.toml and Cargo.toml) and a blockcat checkout or install; see the blockcat skill. The script reads local files only; confirming its flags means opening registry pages.
 metadata:
-  catalog-snapshot: "2026-12-09"
+  catalog-snapshot: "2026-12-21"
 ---
 
 # Audit a project's building blocks

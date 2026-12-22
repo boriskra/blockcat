@@ -1,6 +1,6 @@
 # blockcat
 
-A searchable catalog of about 22,600 software building blocks (libraries and MCP servers), ranked by public evidence that they are used and maintained. It is built for AI coding agents: an agent describes what it needs in plain words and gets back a short list of well-used, maintained blocks with install commands and a manifest for each.
+A searchable catalog of about 25,500 software building blocks (libraries and MCP servers), ranked by public evidence that they are used and maintained. It is built for AI coding agents: an agent describes what it needs in plain words and gets back a short list of well-used, maintained blocks with install commands and a manifest for each.
 
 ```
 $ blocks search "http client with retries" --lang python --limit 3
@@ -18,7 +18,7 @@ Why this exists, and where it is meant to go: [MANIFESTO.md](MANIFESTO.md).
 
 A building block is a component (a library, code snippet, containerized service, API and so on) that is cleanly defined and documented and also has evidence of being used successfully and being maintained. The point is to let agents build systems from blocks larger than a line of code.
 
-Every block in this catalog passed three tests when the data was collected (2026-12-09): it is documented, it is used (above a per-registry usage threshold), and it is maintained (released recently enough). Each block has:
+Every block in this catalog passed three tests when the data was collected (2026-12-21): it is documented, it is used (above a per-registry usage threshold), and it is maintained (released recently enough). Each block has:
 
 - an id (a [package URL](https://github.com/package-url/purl-spec), for example `pkg:pypi/httpx`, or `mcp:<name>` for MCP registry entries)
 - one to three capabilities from an 80-entry taxonomy (`net.http-client`, `data.validation-schema`, `ai.mcp`, ...)
@@ -161,7 +161,7 @@ Agents' own usage records (success or failure of a block in a real task) would u
 - Adoption is measured within the filtered set, which favors packages that are pulled in as dependencies over ones people choose directly.
 - No GitHub stars, commit activity, issue response or OpenSSF Scorecard data (those sources were unreachable when the data was collected).
 - Manifest fields like `interface`, `effects`, `errors` and `digest` are empty and marked `unverified`. These manifests are curated by this project, not signed by the publishers.
-- The data is a snapshot from 2026-12-09.
+- The data is a snapshot from 2026-12-21.
 
 ## Design and research
 
@@ -170,11 +170,25 @@ Agents' own usage records (success or failure of a block in a real task) would u
 
 ## Rebuild the data
 
+The catalog is built from an inventory CSV with one row per block. The catalog keeps every registry fact the build reads, so the inventory can be written back out of it:
+
 ```
+python build/catalog_to_csv.py                # data/catalog.jsonl.gz -> building_blocks_public.csv
 python build/build_catalog.py building_blocks_public.csv --out data --public
 ```
 
-`building_blocks_public.csv` is the filtered inventory, attached to the GitHub release rather than kept in git. It has the same personal-data scrubbing as the catalog (below), so a rebuild from it matches the published catalog except for a few dozen blocks whose capabilities were picked using the longer original descriptions. The scripts that fetched the inventory from each registry are in [harvest/](harvest/), and `build/export_public_csv.py` makes the public CSV from a fresh harvest.
+Use this to change the build (taxonomy rules, scoring, license classes) and rebuild without fetching anything. With the build unchanged, the rebuild reproduces the published data byte for byte, and `tests/test_rebuild.py` fails if it does not. So a change to the build that alters its output has to come with regenerated `data/`: run the two commands above and commit the result with the change.
+
+The published catalog is its own source. It keeps the first paragraph of each registry description (at most 300 characters), not the full text the survey fetched, so a rebuild from the catalog sees only those summaries. The survey of 2026-12-21 fetched 298,116 rows, of which 25,950 passed the three tests; the 419 passing Docker Hub rows were left out of the public data, and `data/stats.json` counts the 25,531 public rows. It replaced the first survey (2026-12-09, 22,592 public rows). `build/catalog_to_csv.py` lists what the recovered inventory approximates (README lengths, and license texts the personal-data scrub removed).
+
+For fresh data, run the scripts in [harvest/](harvest/) (the command sequence is in [harvest/README.md](harvest/README.md)), then:
+
+```
+python build/export_public_csv.py harvest/bulk/out/building_blocks.csv building_blocks_public.csv
+python build/build_catalog.py building_blocks_public.csv --out data --public --survey-date 2027-01-15
+```
+
+`export_public_csv.py` applies the personal-data scrubbing described below and leaves out Docker Hub rows. Give the build the same `--survey-date` as the harvest.
 
 ## Personal data
 

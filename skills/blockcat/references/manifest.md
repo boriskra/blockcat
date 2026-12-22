@@ -59,6 +59,7 @@
 | `evidence.use.metric`, `value` | The usage figure (30-day downloads, dependents, pulls) and its value. |
 | `evidence.use.percentile_in_ecosystem` | Where that figure sits within the same registry (0 to 1). |
 | `evidence.subscores` | `adoption` (usage percentile), `maintenance` (release recency and cadence), `hygiene` (repo, docs, license, description, README). Each 0 to 1. |
+| `evidence.readme` | `substantial` (the registry README is 2,000 characters or longer), `brief` (shorter), or null when the registry gave no README. Counts toward hygiene. |
 | `evidence.prior_P` | 0.55 × adoption + 0.30 × maintenance + 0.15 × hygiene. |
 | `evidence.k`, `alpha0`, `beta0` | Prior strength and the Beta prior: alpha0 = k × P, beta0 = k × (1 − P). |
 | `evidence.usage_records` | Agents' own reports of using the block: `successes`, `failures`, `distinct_sources`. They update alpha and beta. All zero for now. |
