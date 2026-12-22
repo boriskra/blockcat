@@ -4,7 +4,7 @@ description: Use when someone brings a problem to solve rather than a library to
 license: MIT
 compatibility: Needs Python 3.10+ and a blockcat checkout (the `blocks` command, $BLOCKCAT_HOME, or the blockcat MCP server). Building the solution needs the package manager of the language you build in.
 metadata:
-  catalog-snapshot: "2026-12-09"
+  catalog-snapshot: "2026-12-21"
 ---
 
 # Solve a problem with building blocks

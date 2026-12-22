@@ -1,15 +1,15 @@
 ---
 name: blockcat
-description: Find a well-used, maintained library or MCP server for a job instead of writing it from scratch. Searches the blockcat catalog of about 22,600 building blocks (npm, PyPI, crates.io, Packagist, RubyGems, Go, MCP registry), each with a manifest and an evidence rank. Use before writing a utility that a common package already does (HTTP, retries, validation, parsing, dates, auth, queues, CLI args, logging), before adding or replacing a dependency, when choosing between packages, or when the user asks which library or MCP server to use.
+description: Find a well-used, maintained library or MCP server for a job instead of writing it from scratch. Searches the blockcat catalog of about 25,500 building blocks (npm, PyPI, crates.io, Packagist, RubyGems, Go, MCP registry), each with a manifest and an evidence rank. Use before writing a utility that a common package already does (HTTP, retries, validation, parsing, dates, auth, queues, CLI args, logging), before adding or replacing a dependency, when choosing between packages, or when the user asks which library or MCP server to use.
 license: MIT
 compatibility: Needs Python 3.10+ and a blockcat checkout (the `blocks` command or the blockcat MCP server). No network access needed at query time.
 metadata:
-  catalog-snapshot: "2026-12-09"
+  catalog-snapshot: "2026-12-21"
 ---
 
 # blockcat: pick building blocks with evidence
 
-A building block is a component that is cleanly defined and documented and also has evidence of being used successfully and of being maintained. blockcat lists about 22,600 of them and ranks them by that evidence. Use it so the code you write is glue and new logic, not a fresh copy of something thousands of projects already depend on.
+A building block is a component that is cleanly defined and documented and also has evidence of being used successfully and of being maintained. blockcat lists about 25,500 of them and ranks them by that evidence. Use it so the code you write is glue and new logic, not a fresh copy of something thousands of projects already depend on.
 
 ## When to use it
 

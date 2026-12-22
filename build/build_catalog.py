@@ -188,7 +188,7 @@ def main():
     ap.add_argument("csv")
     ap.add_argument("--out", default=os.path.join(os.path.dirname(HERE), "data"))
     ap.add_argument("--public", action="store_true", help="leave out data the upstream terms likely forbid republishing")
-    ap.add_argument("--survey-date", default="2026-12-09")
+    ap.add_argument("--survey-date", default="2026-12-21")
     ap.add_argument("--redact", help="JSON {block id: [phrases]} from a manual personal-data review (kept out of the repo)")
     a = ap.parse_args()
     redactions = privacy.load_redactions(a.redact)

@@ -49,7 +49,7 @@ It also changes what maintainers get. Today a maintainer sees download counts. I
 
 ## Where this repository fits
 
-blockcat is a first, small step. It is a catalog of about 22,600 blocks from the main open-source registries and the MCP registry, each one checked for documentation, use and maintenance, with a manifest and an evidence score built from public signals. Agents can search it through a command line tool or an MCP server, and an installable skill teaches an agent when and how to use it.
+blockcat is a first, small step. It is a catalog of about 25,500 blocks from the main open-source registries and the MCP registry, each one checked for documentation, use and maintenance, with a manifest and an evidence score built from public signals. Agents can search it through a command line tool or an MCP server, and an installable skill teaches an agent when and how to use it.
 
 A lot is still missing. Usage records are part of the format but none have been collected yet. Many manifest fields are still marked unchecked. Capabilities come from keyword rules. Some registries and some well-known packages are not covered. The [README](README.md) lists the known gaps.
 
